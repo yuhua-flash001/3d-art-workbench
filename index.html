@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D ART WORKBENCH V3.1 · 资产生产评估</title>
+<title>3D ART WORKBENCH V3.2 · 资产生产评估</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0e1013;color:#f1f3f7;font:14px/1.6 system-ui,sans-serif;--lime:#c0fa69;--edge:#30343b;color-scheme:dark}main{width:min(1120px,92%);margin:auto}header,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid var(--edge);letter-spacing:1px}small,footer,p,label{color:#abb1bb}b,em{color:var(--lime);font-style:normal}button,a,input{border:1px solid #3a4047;background:#22262c;padding:10px 15px;border-radius:8px;color:inherit;font:inherit;cursor:pointer;text-decoration:none}button:hover,a:hover,input:focus{border-color:var(--lime)}.primary,[aria-pressed=true]{background:var(--lime);color:#101507;font-weight:700;border-color:transparent}
 .hero{position:relative;padding:44px 0 28px;isolation:isolate}svg{position:absolute;right:1%;top:0;height:100%;width:32%;z-index:-1}h1{font:800 clamp(24px,4.4vw,54px)/1.15 Arial;letter-spacing:-.045em;margin:8px 0}p{margin:8px 0 16px}section,aside,article{background:#181b20;border:1px solid var(--edge);border-radius:16px;padding:26px;min-width:0}div.layout,.fields{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.fields{grid-template-columns:1fr 1fr}h2{font-size:18px;margin:0 0 20px}h2 b{font:14px monospace;margin-right:10px}nav{flex-wrap:nowrap;gap:6px;margin-top:7px}nav button{flex:1;padding:10px 0;font:700 16px monospace}input{display:block;width:100%;margin-top:6px;background:#101217;font:18px monospace;color:white;cursor:text}input:invalid{border-color:salmon}aside{background:linear-gradient(135deg,#222b24,#181b20 68%)}strong{display:block;color:var(--lime);font:700 44px monospace;overflow-wrap:anywhere;margin-bottom:12px}.metric{border-top:1px solid var(--edge);padding:10px 0;color:#bcc3cb}.metric span{color:white;font:16px monospace}.actions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}article{margin-top:18px}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:1px solid var(--edge)}th{color:#abb1bb;font-weight:400}td button{width:54px;padding:4px}tr.active{background:#232c21}footer{padding:22px 0 48px}summary{cursor:pointer}#msg{color:var(--lime)}#hint{min-height:22px}
@@ -8,19 +8,19 @@
 html{scroll-behavior:smooth;scroll-padding-top:60px}button,a{touch-action:manipulation}h1{font-size:clamp(26px,4vw,46px)}h2{margin:0 0 14px}section,article,aside{margin:14px 0;padding:22px}select,textarea,input{width:100%;min-width:0;font:inherit;background:#101216;color:#edf1f6;border:1px solid #3a4047;border-radius:8px;padding:10px;margin:5px 0}textarea{resize:vertical;min-height:90px}label{display:block;min-width:0}.cols,.split,.stats{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1.1fr 1fr}.stats{grid-template-columns:repeat(4,1fr)}.stats div{border-left:2px solid #455141;padding-left:14px}.stats b{display:block;font:700 clamp(19px,3vw,32px) monospace}#drop{display:grid;place-items:center;text-align:center;min-height:180px;border:1px dashed #738269;background:radial-gradient(#39413d 1px,transparent 1px) 0 0/17px 17px,#131917;border-radius:12px;padding:14px;cursor:pointer}#drop:hover{border-color:var(--lime)}#drop b{font-size:18px;background:#131917;padding:5px}#photos{display:flex;flex-wrap:wrap;gap:8px}#photos img{width:100%;height:110px;object-fit:contain}#photos button{width:45%;padding:4px}#jump{position:sticky;top:0;z-index:2;background:#0e1013;overflow:auto;white-space:nowrap;display:flex;gap:7px;padding:9px 0}#jump a{font-size:13px;padding:6px 10px}#scoreBox{gap:4px 20px}input[type=range],input[type=checkbox]{accent-color:var(--lime);padding:0}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#d4dbe4}#flash{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#d1ffa0;color:#141916;border-radius:8px;padding:10px 18px;z-index:5}#flash:empty{display:none}.bar{display:flex;height:9px;gap:2px;margin:14px 0}.bar i{background:#baf475}.bar i:nth-child(even){background:#71b2ac}summary{color:#c0fa69;padding:8px 0}button:disabled{opacity:.4}td:last-child,th:last-child{text-align:right}#tasks label{padding:9px;border-bottom:1px solid var(--edge);color:#eee}#tasks label:has(:checked){color:#a6d479}#tasks label:has(:checked) span{text-decoration:line-through}#brief{padding:25px 0 0}#brief p{margin:6px 0}small{font-size:13px}.row h2{margin:0}.row{margin-bottom:10px}header{padding:15px 0}#gate{background:linear-gradient(120deg,#1b231e,#181b20 70%)}#report{display:none}
 @media(max-width:730px){.split{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}section,aside,article{padding:15px}#drop{min-height:120px}#scoreBox{font-size:12px;gap:6px 10px}h2{font-size:17px}nav button{min-width:0}#brief p{font-size:13px}.actions{gap:6px}button{font-size:13px}.cols{gap:10px}#photos button{width:46%}}
 @media print{main>*:not(#report),#flash{display:none!important}#report{display:block;color:black;background:white;font-size:11pt}body{background:white}}
-.stats b{overflow-wrap:anywhere;font-size:clamp(16px,2.6vw,28px)} #photos button{min-width:0}#photos{width:100%} input[type=range]{height:25px}#drop small{background:#131917}#summary,#tasks{overflow-wrap:anywhere}.scene{padding:14px;margin:14px 0 0;background:#101713;border-radius:10px}.scene pre{margin:6px 0}#sceneChecks label{padding:8px;color:#c0fa69}#sceneChecks input{width:17px}#gate select{max-width:100%}#jump a{flex-shrink:0}</style>
+.stats b{overflow-wrap:anywhere;font-size:clamp(16px,2.6vw,28px)} #photos button{min-width:0}#photos{width:100%} input[type=range]{height:25px}#drop small{background:#131917}#summary,#tasks{overflow-wrap:anywhere}.scene{padding:14px;margin:14px 0 0;background:#101713;border-radius:10px}.scene pre{margin:6px 0}#sceneChecks label{padding:8px;color:#c0fa69}#sceneChecks input{width:17px}#gate select{max-width:100%}#jump a{flex-shrink:0}#instant{background:#202e22;border:1px solid #47663f;border-radius:12px;padding:15px;margin:8px 0}#quick{font-size:20px}#uploadMsg{color:var(--lime);margin:6px 0}#drop.hover,#drop:focus{outline:2px solid var(--lime)}#photos img{height:75px}#range{margin:4px 0}#evidence{font-size:13px}#recalc{margin:5px 0}</style>
 <main>
-<header><div><b>◈</b>　3D ART <small> / PRODUCTION TOOLS</small></div><a class="primary" id="ai" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/g/g-p-6b1e707c7fc48191a24dadc957ac16a8-3d-art-workbench3d/project">进入 AI 评估项目 ↗</a></header>
-<div id="brief"><b>3D ART WORKBENCH　/　V3.1</b><h1>美术资产评估</h1><p>在 ChatGPT 项目发送参考图即可开始 AI 评估。也可在本页按制作要求手动评估。</p></div>
+<header><div><b>◈</b>　3D ART <small> / PRODUCTION TOOLS</small></div><a class="primary" id="ai" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/g/g-p-6b1e707c7fc48191a24dadc957ac16a8-3d-art-workbench3d/project">项目深度复核 ↗</a></header>
+<div id="brief"><b>3D ART WORKBENCH　/　V3.2</b><h1>美术资产评估</h1><p>添加图片，即刻生成评级、工时与 A–H 报告。可先选择类别、平台和镜头，也可在出结果后调整。</p></div>
 <section id="gate"><div class="split"><div>
-<label id="drop"><input style="display:none" id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><b>＋　添加参考图</b><small>概念图 · 三视图 · 模型截图<br>仅在本机预览，点击缩略图移除</small><span id="count"></span></label><div id="photos"></div></div>
+<label id="drop" tabindex="0"><input style="display:none" id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><b>＋　选图自动评估</b><small>点击、拖放或粘贴图片 · 最多 6 张<br>本地分析，不上传 · 同一资产多视图</small><span id="count"></span></label><div id="uploadMsg" role="status"></div><div id="instant" hidden><b id="quick"></b><p id="range"></p><div id="evidence"></div><div class="actions"><a class="primary" href="#A">查看完整评估 ↓</a><a href="#H">导出报告</a></div></div><button id="recalc" hidden>重新初评</button><div id="photos"></div><small>按画面边缘、色区与制作条件进行规则估算，不识别物体类别或实际拓扑。默认建筑，请核对资产类别。</small></div>
 <div><label>资产名称<input id="asset" placeholder="例如　海派单层建筑"></label>
 <div class="cols"><label>资产类别<select id="kind"><option>建筑</option><option>场景道具</option><option>硬表面机械</option><option>角色</option><option>自然植被</option></select></label><label>目标平台<select id="platform"><option>PC</option><option>移动端</option><option>主机</option></select></label></div>
 <div class="cols"><label>景别<select id="shot"><option>近景</option><option selected>中景</option><option>远景</option><option>跨景别</option></select></label><label>摄像机视角<select id="view"><option selected>第三人称</option><option>第一人称</option><option>俯视 / 顶视</option><option>等距 / 斜俯视</option><option>横向侧视</option><option>固定镜头</option><option>自由旋转 / 检视</option><option>VR / XR</option></select></label></div><label>游戏类型<select id="genre"><option selected>通用</option><option>动作 / ARPG</option><option>开放世界 / RPG</option><option>策略 / SLG</option><option>MOBA</option><option>模拟经营</option><option>竞速</option><option>射击</option><option>横版平台</option><option>休闲 / 解谜</option></select></label><label>交付要求<input id="quality" value="商业游戏 · 标准 PBR"></label>
 </div></div>
-<div class="scene"><b>制作重点 · 随选项更新</b><pre id="strategy"></pre><small id="effort"></small></div><div class="actions"><button class="primary" id="ask">复制 AI 评估指令</button><button id="openImport">导入项目结果</button><button id="demo">试用建筑案例</button></div>
-<p>复制指令后，点顶部「进入 AI 评估项目」，在项目中附图并发送指令。把返回的 JSON 贴回下方即可联动报告。网页不会上传图片或调用 API。</p>
-<details id="importPanel"><summary>粘贴 AI 结果或恢复本地报告</summary><textarea aria-label="项目评估内容" id="payload" placeholder="粘贴 JSON，或将普通文字作为评估原文附在报告后"></textarea><button id="apply">应用 JSON</button> <button id="append">仅附加原文</button><p id="feedback" role="status"></p></details>
+<div class="scene"><b>制作重点 · 随选项更新</b><pre id="strategy"></pre><small id="effort"></small></div><details><summary>可选 · 项目深度复核、报告导入与案例</summary><div class="actions"><button class="primary" id="ask">复制 AI 评估指令</button><button id="openImport">导入项目结果</button><button id="demo">试用建筑案例</button></div>
+<p>复制指令后，点顶部「项目深度复核」，在项目中附图并发送指令。把返回的 JSON 贴回下方即可联动报告。网页不会上传图片或调用 API。</p>
+<details id="importPanel"><summary>粘贴 AI 结果或恢复本地报告</summary><textarea aria-label="项目评估内容" id="payload" placeholder="粘贴 JSON，或将普通文字作为评估原文附在报告后"></textarea><button id="apply">应用 JSON</button> <button id="append">仅附加原文</button><p id="feedback" role="status"></p></details></details>
 </section>
 <div id="jump"></div>
 <aside id="A"><div class="row"><h2><b>A</b>资产评估总览</h2><small id="source">手动评估 · 试行参考</small></div><div class="stats" aria-live="polite"><div>资产评级<b id="outG"></b></div><div>预计总工时<b id="total"></b></div><div>预计人天<b id="days"></b></div><div>单人排期<b id="plan"></b></div></div>
@@ -43,7 +43,7 @@ html{scroll-behavior:smooth;scroll-padding-top:60px}button,a{touch-action:manipu
 <section id="H"><h2><b>H</b>项目管理摘要</h2><pre id="summary"></pre><label>制作人 / 熟练度<input id="artist" value="熟练美术"></label><div class="cols"><label>实际总工时 h<input type="number" min="0" step="any" id="actual"></label><label>其中实际返工 h<input type="number" min="0" step="any" id="rework"></label></div>
 <label>偏差原因与评估原文<textarea id="notes"></textarea></label><p id="delta"></p>
 <small>仅对比同类型、同规格资产。试行结果需负责人复核，不能直接用于绩效考核。</small><div class="actions"><button class="primary" id="copy">复制完整报告</button><button id="txt">下载 TXT</button><button id="json">导出可恢复 JSON</button><button id="print">打印 / PDF</button></div><p>刷新前请导出。报告仅含文字与数字，不含图片。</p></section>
-<footer>3D ART WORKBENCH V3.1　 /　团队试行版</footer><pre id="report"></pre></main><div id="flash" role="status"></div>
+<footer>3D ART WORKBENCH V3.2　 /　团队试行版</footer><pre id="report"></pre></main><div id="flash" role="status"></div>
 <script>
 const $=id=>document.getElementById(id),val=id=>$(id).value,put=(id,v)=>$(id).textContent=v;
 const grades=['D','C','B','A','S','SS'],ranges=['1–4','4–8','8–24','24–64','64–160','160–400+'],models=['0.5–2','2–4','4–12','12–32','32–80','80–200+'],names=['几何结构复杂度','曲面及雕刻难度','零部件数量','拓扑与布线要求','UV 及贴图复杂度','材质表现难度','引擎性能约束','参考图缺失程度'];
@@ -132,7 +132,7 @@ function render(){
  put('delta',x.actual===''?'填写实际工时后可查看偏差。':'实际 '+x.actual+' h，较预计偏差 '+(+x.actual-t).toFixed(2)+' h（'+((+x.actual/t-1)*100).toFixed(1)+'%），其中返工 '+(x.rework?x.rework+' h':'未记录'));
  put('summary',[x.asset||'未命名资产',x.kind,x.platform,x.shot,x.genre,x.view,x.quality,x.grade+' 级'].join(' · ')+'\n'+$('subtotal').textContent+'\n'+d.toFixed(2)+' 人天，单人 '+$('plan').textContent+'（不含等待）。验收 '+$('progress').textContent+'。');
  const sections=[$('summary').textContent+'\n建模 '+x.model+' h（已含） · 返工 '+x.reserve+'% · 每日 '+x.daily+' h\n'+names.map((n,i)=>n+' '+x.scores[i]).join(' / '),'可见事实：'+(x.facts||'未核实')+'\n合理推测：'+x.parts+'\n未知信息：'+x.unknown,p.spec+'\n'+x.spec,p.labor+'\n'+x.stages.map((s,i)=>(i+1)+'. '+s.name+' '+hours[i].toFixed(2)+' h').join('\n'),p.risk+'\n'+x.risk,x.advice,x.checks.map(c=>(c.done?'☑ ':'□ ')+c.text).join('\n'),$('summary').textContent+'\n'+x.artist+' · '+$('delta').textContent+'\n'+x.notes];
- report='3D ART WORKBENCH V3.1 · '+$('source').textContent+' · 试行估算，需复核\n\n'+sections.map((v,i)=>keys[i]+' '+titles[i]+'\n'+v).join('\n\n');put('report',report)
+ report='3D ART WORKBENCH V3.2 · '+$('source').textContent+' · 试行估算，需复核\n\n'+sections.map((v,i)=>keys[i]+' '+titles[i]+'\n'+v).join('\n\n');put('report',report)
 }
 keys.forEach((k,i)=>$('jump').insertAdjacentHTML('beforeend','<a href="#'+k+'">'+k+' '+['总览','结构','规格','计划','风险','AI','验收','管理'][i]+'</a>'));
 arr(i=>$('scoreBox').insertAdjacentHTML('beforeend','<label>'+names[i]+' <b id="v'+i+'"></b><input id="s'+i+'" type="range" min="1" max="5" value="'+[3,2,3,2,3,3,2,2][i]+'"></label>'));
@@ -143,7 +143,7 @@ document.addEventListener('input',ev=>{if(ev.target.type==='range'&&!manual){ren
 $('auto').onclick=()=>{manual=false;preset(suggest);render()};
 $('reset').onclick=()=>{preset(grade);$('extra').value=0;$('reserve').value=20;$('daily').value=8;render()};
 $('template').onclick=()=>{if(confirm('重填模块、未知信息、规格、风险与 AI 建议？')){template();render()}};
-for(const k of ['kind',...dims])$(k).onchange=()=>{refreshContext();if(k!=='kind'&&k!=='platform'){render();return}if($('source').textContent.startsWith('手动')&& !$('facts').value&&!changed)template();else flash('类别或平台有变，建议复核技术规格');render()};
+for(const k of ['kind',...dims])$(k).onchange=()=>{refreshContext();if(autoImage){localAssess();return}if(k!=='kind'&&k!=='platform'){render();return}if($('source').textContent.startsWith('手动')&& !$('facts').value&&!changed)template();else flash('类别或平台有变，建议复核技术规格');render()};
 let changed=false;for(const k of ['parts','unknown','spec','risk','advice'])$(k).oninput=()=>changed=true;
 $('add').onclick=()=>{if(val('item').trim()){addTask(val('item'));$('item').value='';render()}};
 async function copy(t){try{await navigator.clipboard.writeText(t);flash('已复制')}catch{prompt('请手动复制',t)}}
@@ -159,13 +159,109 @@ function loadData(x,source){
  for(const k of fields){if(!['number','string'].includes(typeof x[k]))throw Error();const c=$(k).cloneNode(true);c.value=x[k];if(!c.validity.valid||c.value===''&&String(x[k])!=='')throw Error()}
  if(+x.model>+x.base||x.rework!==''&&(x.actual===''||+x.rework>+x.actual))throw Error();
  if(!confirm('替换当前评估数据和验收记录？本地参考图保持不变。'))return;
- fields.forEach(k=>$(k).value=x[k]);grade=grades.indexOf(x.grade);manual=true;arr(i=>$('s'+i).value=x.scores[i]);x.stages.forEach((s,i)=>{$('n'+i).value=s.name;$('w'+i).value=s.weight});$('tasks').replaceChildren();x.checks.forEach(c=>addTask(c.text,c.done));put('source',source);refreshContext(x.sceneDone);render();$('importPanel').open=false;$('A').scrollIntoView();flash('评估已更新')
+ autoImage=false;$('instant').hidden=true;fields.forEach(k=>$(k).value=x[k]);grade=grades.indexOf(x.grade);manual=true;arr(i=>$('s'+i).value=x.scores[i]);x.stages.forEach((s,i)=>{$('n'+i).value=s.name;$('w'+i).value=s.weight});$('tasks').replaceChildren();x.checks.forEach(c=>addTask(c.text,c.done));put('source',source);refreshContext(x.sceneDone);render();$('importPanel').open=false;$('A').scrollIntoView();flash('评估已更新')
 }
 $('demo').onclick=()=>loadData({...initial,asset:'海派单层建筑 · 示例',facts:'历史案例示范，未对本次图片进行识别。',notes:'案例基准为 B 级，纯建模 6 h、完整资产 12 h。评分和阶段分配为演示值。'},'建筑案例 · 演示');
 $('openImport').onclick=()=>{$('importPanel').open=true;$('payload').focus()};
 $('apply').onclick=()=>{try{const str=val('payload').trim(),matches=[...str.matchAll(/```(?:json)?\s*({[\s\S]*?})\s*```/gi)];loadData(JSON.parse(matches.at(-1)?.[1]||str),'导入结果 · 待复核');put('feedback','')}catch{put('feedback','无法导入。请复制指令让项目按完整 JSON 模板输出，或选择仅附加原文。')}};
 $('append').onclick=()=>{if(val('payload').trim()){$('notes').value+='\n'+val('payload');render();put('feedback','已附在 H 区，评分和工时未改变。')}};
-$('files').onchange=()=>{for(const file of $('files').files){if($('photos').children.length>=6||file.size>15*1024*1024||!['image/jpeg','image/png','image/webp'].includes(file.type)){flash('最多 6 张，每张不超过 15 MB，支持 JPG、PNG、WebP');continue}
-const b=document.createElement('button'),img=new Image();img.src=URL.createObjectURL(file);img.alt=file.name;b.append(img,'移除');$('photos').append(b);b.onclick=()=>{URL.revokeObjectURL(img.src);b.remove();put('count',$('photos').children.length+' 张 · 本地预览')};img.onerror=()=>{b.click();flash('图片读取失败')};if(!val('asset'))$('asset').value=file.name.replace(/\.[^.]+$/,'')}
-$('files').value='';put('count',$('photos').children.length+' 张 · 本地预览');render()};
+const samples=new Map();
+let autoImage=false,lastFile='',busy=false;
+function measure(img){
+ const W=img.naturalWidth,H=img.naturalHeight;
+ if(Math.min(W,H)<48)throw Error('图像太小，短边至少 48 px');
+ const canvas=document.createElement('canvas'),g=canvas.getContext('2d',{willReadFrequently:true});
+ const w=canvas.width=Math.max(8,Math.round(224*W/Math.max(W,H))),h=canvas.height=Math.max(8,Math.round(224*H/Math.max(W,H)));
+ g.drawImage(img,0,0,w,h);
+ const pixels=g.getImageData(0,0,w,h).data;
+ return features(pixels,w,h,W,H)
+}
+function features(pixels,w,h,W,H){
+ let colors=new Map(),count=0,edges=0,straight=0,visible=0,lum=0,sq=0,regions=new Set(),diagonal=0;
+ const grey=new Float32Array(w*h);
+ for(let i=0;i<w*h;i++){
+ const [r,g,b,a]=pixels.subarray(i*4,i*4+4);
+ const l=.299*r+.587*g+.114*b;
+ grey[i]=a>63?l:128;
+ if(a<=63)continue;
+ visible++;lum+=l;sq+=l*l;
+ const key=(r>>5)*64+(g>>5)*8+(b>>5);colors.set(key,(colors.get(key)||0)+1)
+ }
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+ const i=y*w+x;if(pixels[i*4+3]<=63)continue;
+ const dx=Math.abs(grey[i+1]-grey[i-1]),dy=Math.abs(grey[i+w]-grey[i-w]);
+ count++;
+ if(dx+dy>41){edges++;if(Math.min(dx,dy)<Math.max(dx,dy)*.25)straight++;else diagonal++;
+ regions.add(Math.floor(6*y/h)*6+Math.floor(6*x/w))}
+ }
+ if(!count||!visible||edges<10&&colors.size<3)throw Error('细节不足，请换清晰的主体图');
+ const colorBands=[...colors.values()].filter(n=>n/visible>.009).length;
+ return {W,H,edge:edges/count,axis:straight/Math.max(edges,1),bands:colorBands,contrast:Math.sqrt(Math.max(0,sq/visible-(lum/visible)**2)),coverage:regions.size/36}
+}
+function estimate(list,x){
+ const mean=k=>list.reduce((a,s)=>a+s[k],0)/list.length;
+ const density=mean('edge'),axis=mean('axis'),color=mean('bands'),contrast=mean('contrast');
+ const level=(v,limits)=>1+limits.filter(m=>v>=m).length;
+ const detail=level(density,[.05,.12,.23,.38]),surface=level(color,[4,9,16,26]);
+ const close=x.shot==='近景'||x.shot==='跨景别',far=x.shot==='远景',full=x.view==='自由旋转 / 检视',top=['俯视 / 顶视','等距 / 斜俯视'].includes(x.view),dense=['策略 / SLG','MOBA','模拟经营'].includes(x.genre);
+ const organic=['角色','自然植被'].includes(x.kind),curved=axis<.38&&detail>=2;
+ const perf=1+(x.platform==='移动端'?2:1)+Number(dense||x.genre==='开放世界 / RPG')+Number(x.view==='VR / XR'||x.shot==='跨景别');
+ const uncertain=2+Number(list.length===1)+Number(contrast<25||list.some(m=>Math.min(m.W,m.H)<360))+Number(full&&list.length===1);
+ const bias=Number(close)-Number(far);
+ const scores=[detail+bias,1+Number(curved)+Number(organic)+Number(close&&detail>=3)+Number(x.kind==='角色'),detail+Number(mean('coverage')>.85&&detail>=3)-Number(far),1+Number(detail>=3)+Number(x.kind==='角色')*2+Number(full||close),Math.round((surface+detail)/2)+Number(full)-Number(far),surface+bias,perf,uncertain].map(v=>Math.min(5,Math.max(1,v)));
+ const evidence=list.map((s,i)=>'图 '+(i+1)+' · '+s.W+'×'+s.H+' px，边缘占比 '+(100*s.edge).toFixed(1)+'%，主要色区 '+s.bands+' 组').join('\n');
+ const advice=(detail>=4?'高频细节密集，先拆主体和重复件，区分几何与材质细节。':detail<=2?'画面细节较少，先核对主体轮廓和尺寸，确认是否缺少特写。':'按中等细节量预估，优先确定主体比例与次级轮廓。')+(axis>.62?' 水平与竖直边缘较多，可检查重复模块。':curved?' 斜向边缘较多，复核曲面与轮廓。':'')+(top?' 优先审查顶面和俯视轮廓。':'');
+ const risk=(contrast<25?'画面对比度偏低，细节可能被低估。':'')+(color>=16?'颜色变化丰富，先区分光照与独立材质。':'')+(list.length===1?'单张图不能验证遮挡面。':'多张图片按同一资产取平均，请核对是否包含不同视角。')+' 背景、文字和纹理可能影响评分。';
+ return {scores,evidence,advice,risk}
+}
+function localAssess(){
+ if(!samples.size)return;
+ const x=snapshot(),r=estimate([...samples.values()],x);
+ autoImage=true;manual=false;changed=false;
+ template();$('facts').value=r.evidence+'\n本地画面统计，类别按所选「'+x.kind+'」估算。色区数不等于材质数。';
+ $('parts').value=r.advice+'\n'+$('parts').value;
+ $('risk').value=r.risk+'\n'+$('risk').value;
+ $('unknown').value+=' 真实部件数量、曲面复杂度、拓扑与 UV 需检查源模型。';
+ r.scores.forEach((v,i)=>$('s'+i).value=v);
+ const sum=r.scores.reduce((a,b)=>a+b,0);
+ preset([12,17,23,29,35,40].findIndex(m=>sum<=m));
+ put('source','本地图片初评 · 待复核');render();
+ put('evidence',r.advice+' '+r.risk);$('instant').hidden=false;syncResult()
+}
+function syncResult(){
+ if(!samples.size||$('instant').hidden)return;
+ put('quick',valid?grades[grade]+' 级　'+$('total').textContent+'　/　'+$('plan').textContent:'请检查工时输入');
+ put('range','完整资产参考 '+ranges[grade]+' h · 当前选项为 '+val('kind')+' / '+val('shot')+' / '+val('view'));
+}
+function updateCount(){put('count',samples.size?samples.size+' 张 · 同一资产多视图':'');$('recalc').hidden=!samples.size}
+async function ingest(files){
+ if(busy)return;
+ const items=[...files].filter(f=>/^image\/(png|jpeg|webp)$/.test(f.type)&&f.size<=15*1024*1024).slice(0,6-samples.size);
+ if(!items.length){flash('最多 6 张，每张 15 MB 以内，支持 JPG、PNG、WebP');return}
+ if(!autoImage&&(changed||manual||val('facts'))&&!confirm('按图片重新填写评分、工时与分析？如需保留当前报告，请先取消并导出。'))return;
+ busy=true;put('uploadMsg','正在本机分析…');let errors=[],added=0;
+ try{
+ for(const file of items){
+ const img=new Image(),url=URL.createObjectURL(file);img.src=url;img.alt=file.name;
+ try{
+ await img.decode();const data=measure(img),b=document.createElement('button');b.type='button';b.append(img,'移除');$('photos').append(b);samples.set(b,data);added++;
+ b.onclick=()=>{if(busy)return;samples.delete(b);b.remove();URL.revokeObjectURL(url);updateCount();
+ if(!samples.size){$('instant').hidden=true;put('uploadMsg','已移除图片，保留下方上次评估。');if(autoImage)put('source','上次图片初评 · 图片已移除');autoImage=false;render()}else if(autoImage)localAssess();else put('uploadMsg','图片已变化，点重新初评更新报告。')};
+ if(!val('asset')||samples.size===1&&val('asset')===lastFile){lastFile=file.name.replace(/\.[^.]+$/,'');$('asset').value=lastFile}
+ }catch(e){URL.revokeObjectURL(url);errors.push(e.message.startsWith('图像')||e.message.startsWith('细节')?e.message:'图片解码失败，请换一张图')}
+ }
+ if(added){if(!autoImage){$('tasks').replaceChildren();checks.forEach(c=>addTask(c));refreshContext()}localAssess()}
+ if(files.length>items.length)errors.push('部分文件超过数量、格式或大小限制');
+ put('uploadMsg',errors.join(' ')||(added?'本地初评完成 · 请核对类别与镜头设置':'未读取到图片'));
+ }finally{busy=false}
+}
+$('files').onchange=()=>{const selected=[...$('files').files];$('files').value='';ingest(selected)};
+$('drop').onkeydown=e=>{if(e.target===$('drop')&&['Enter',' '].includes(e.key)){e.preventDefault();$('files').click()}};
+document.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();$('drop').classList.add('hover')}});
+document.addEventListener('dragleave',()=>$('drop').classList.remove('hover'));
+document.addEventListener('drop',e=>{e.preventDefault();$('drop').classList.remove('hover');if(e.dataTransfer.files.length)ingest([...e.dataTransfer.files])});
+document.addEventListener('paste',e=>{if(e.clipboardData?.files.length){e.preventDefault();ingest([...e.clipboardData.files])}});
+$('recalc').onclick=()=>{if(autoImage||confirm('按当前图片重新生成初评，覆盖手动评分和分析？'))localAssess()};
+document.addEventListener('input',e=>{if(autoImage&&e.target.matches('textarea:not(#payload),input[type=range],#base,#model')){autoImage=false;put('source','图片初评 · 手动修订');render()}syncResult()});
+document.addEventListener('click',e=>{if(e.target.closest('nav')||['reset','auto','template'].includes(e.target.id)){autoImage=false;syncResult()}});
 </script></html>
