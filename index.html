@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>3D ART WORKBENCH V3.2 · 资产生产评估</title>
+<title>3D ART WORKBENCH V3.3 · 资产生产评估</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0e1013;color:#f1f3f7;font:14px/1.6 system-ui,sans-serif;--lime:#c0fa69;--edge:#30343b;color-scheme:dark}main{width:min(1120px,92%);margin:auto}header,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid var(--edge);letter-spacing:1px}small,footer,p,label{color:#abb1bb}b,em{color:var(--lime);font-style:normal}button,a,input{border:1px solid #3a4047;background:#22262c;padding:10px 15px;border-radius:8px;color:inherit;font:inherit;cursor:pointer;text-decoration:none}button:hover,a:hover,input:focus{border-color:var(--lime)}.primary,[aria-pressed=true]{background:var(--lime);color:#101507;font-weight:700;border-color:transparent}
 .hero{position:relative;padding:44px 0 28px;isolation:isolate}svg{position:absolute;right:1%;top:0;height:100%;width:32%;z-index:-1}h1{font:800 clamp(24px,4.4vw,54px)/1.15 Arial;letter-spacing:-.045em;margin:8px 0}p{margin:8px 0 16px}section,aside,article{background:#181b20;border:1px solid var(--edge);border-radius:16px;padding:26px;min-width:0}div.layout,.fields{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.fields{grid-template-columns:1fr 1fr}h2{font-size:18px;margin:0 0 20px}h2 b{font:14px monospace;margin-right:10px}nav{flex-wrap:nowrap;gap:6px;margin-top:7px}nav button{flex:1;padding:10px 0;font:700 16px monospace}input{display:block;width:100%;margin-top:6px;background:#101217;font:18px monospace;color:white;cursor:text}input:invalid{border-color:salmon}aside{background:linear-gradient(135deg,#222b24,#181b20 68%)}strong{display:block;color:var(--lime);font:700 44px monospace;overflow-wrap:anywhere;margin-bottom:12px}.metric{border-top:1px solid var(--edge);padding:10px 0;color:#bcc3cb}.metric span{color:white;font:16px monospace}.actions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}article{margin-top:18px}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:10px;border-bottom:1px solid var(--edge)}th{color:#abb1bb;font-weight:400}td button{width:54px;padding:4px}tr.active{background:#232c21}footer{padding:22px 0 48px}summary{cursor:pointer}#msg{color:var(--lime)}#hint{min-height:22px}
@@ -8,17 +8,28 @@
 html{scroll-behavior:smooth;scroll-padding-top:60px}button,a{touch-action:manipulation}h1{font-size:clamp(26px,4vw,46px)}h2{margin:0 0 14px}section,article,aside{margin:14px 0;padding:22px}select,textarea,input{width:100%;min-width:0;font:inherit;background:#101216;color:#edf1f6;border:1px solid #3a4047;border-radius:8px;padding:10px;margin:5px 0}textarea{resize:vertical;min-height:90px}label{display:block;min-width:0}.cols,.split,.stats{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1.1fr 1fr}.stats{grid-template-columns:repeat(4,1fr)}.stats div{border-left:2px solid #455141;padding-left:14px}.stats b{display:block;font:700 clamp(19px,3vw,32px) monospace}#drop{display:grid;place-items:center;text-align:center;min-height:180px;border:1px dashed #738269;background:radial-gradient(#39413d 1px,transparent 1px) 0 0/17px 17px,#131917;border-radius:12px;padding:14px;cursor:pointer}#drop:hover{border-color:var(--lime)}#drop b{font-size:18px;background:#131917;padding:5px}#photos{display:flex;flex-wrap:wrap;gap:8px}#photos img{width:100%;height:110px;object-fit:contain}#photos button{width:45%;padding:4px}#jump{position:sticky;top:0;z-index:2;background:#0e1013;overflow:auto;white-space:nowrap;display:flex;gap:7px;padding:9px 0}#jump a{font-size:13px;padding:6px 10px}#scoreBox{gap:4px 20px}input[type=range],input[type=checkbox]{accent-color:var(--lime);padding:0}input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#d4dbe4}#flash{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#d1ffa0;color:#141916;border-radius:8px;padding:10px 18px;z-index:5}#flash:empty{display:none}.bar{display:flex;height:9px;gap:2px;margin:14px 0}.bar i{background:#baf475}.bar i:nth-child(even){background:#71b2ac}summary{color:#c0fa69;padding:8px 0}button:disabled{opacity:.4}td:last-child,th:last-child{text-align:right}#tasks label{padding:9px;border-bottom:1px solid var(--edge);color:#eee}#tasks label:has(:checked){color:#a6d479}#tasks label:has(:checked) span{text-decoration:line-through}#brief{padding:25px 0 0}#brief p{margin:6px 0}small{font-size:13px}.row h2{margin:0}.row{margin-bottom:10px}header{padding:15px 0}#gate{background:linear-gradient(120deg,#1b231e,#181b20 70%)}#report{display:none}
 @media(max-width:730px){.split{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}section,aside,article{padding:15px}#drop{min-height:120px}#scoreBox{font-size:12px;gap:6px 10px}h2{font-size:17px}nav button{min-width:0}#brief p{font-size:13px}.actions{gap:6px}button{font-size:13px}.cols{gap:10px}#photos button{width:46%}}
 @media print{main>*:not(#report),#flash{display:none!important}#report{display:block;color:black;background:white;font-size:11pt}body{background:white}}
-.stats b{overflow-wrap:anywhere;font-size:clamp(16px,2.6vw,28px)} #photos button{min-width:0}#photos{width:100%} input[type=range]{height:25px}#drop small{background:#131917}#summary,#tasks{overflow-wrap:anywhere}.scene{padding:14px;margin:14px 0 0;background:#101713;border-radius:10px}.scene pre{margin:6px 0}#sceneChecks label{padding:8px;color:#c0fa69}#sceneChecks input{width:17px}#gate select{max-width:100%}#jump a{flex-shrink:0}#instant{background:#202e22;border:1px solid #47663f;border-radius:12px;padding:15px;margin:8px 0}#quick{font-size:20px}#uploadMsg{color:var(--lime);margin:6px 0}#drop.hover,#drop:focus{outline:2px solid var(--lime)}#photos img{height:75px}#range{margin:4px 0}#evidence{font-size:13px}#recalc{margin:5px 0}</style>
+.stats b{overflow-wrap:anywhere;font-size:clamp(16px,2.6vw,28px)} #photos button{min-width:0}#photos{width:100%} input[type=range]{height:25px}#drop small{background:#131917}#summary,#tasks{overflow-wrap:anywhere}.scene{padding:14px;margin:14px 0 0;background:#101713;border-radius:10px}.scene pre{margin:6px 0}#sceneChecks label{padding:8px;color:#c0fa69}#sceneChecks input{width:17px}#gate select{max-width:100%}#jump a{flex-shrink:0}#instant{background:#202e22;border:1px solid #47663f;border-radius:12px;padding:15px;margin:8px 0}#quick{font-size:20px}#uploadMsg{color:var(--lime);margin:6px 0}#drop.hover,#drop:focus{outline:2px solid var(--lime)}#photos img{height:75px}#range{margin:4px 0}#evidence{font-size:13px}#recalc{margin:5px 0}#compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}#compare div{padding:10px 5px;text-align:center;border:1px solid #40464a;border-radius:9px}#compare b{display:block;font-size:clamp(15px,2vw,23px)}#compare .current{border-color:var(--lime);background:#25331b}#sports{padding:12px;border-radius:10px;background:#101713}input:read-only:not([type=range]){color:#a7b3c0}#breakdown{font-size:13px}#gate td input{padding:6px}#sports small{display:block;margin-bottom:8px}</style>
 <main>
 <header><div><b>◈</b>　3D ART <small> / PRODUCTION TOOLS</small></div><a class="primary" id="ai" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/g/g-p-6b1e707c7fc48191a24dadc957ac16a8-3d-art-workbench3d/project">项目深度复核 ↗</a></header>
-<div id="brief"><b>3D ART WORKBENCH　/　V3.2</b><h1>美术资产评估</h1><p>添加图片，即刻生成评级、工时与 A–H 报告。可先选择类别、平台和镜头，也可在出结果后调整。</p></div>
+<div id="brief"><b>3D ART WORKBENCH　/　V3.3</b><h1>美术资产评估</h1><p>添加图片，即刻生成评级、工时与 A–H 报告。可先选择类别、平台和镜头，也可在出结果后调整。</p></div>
 <section id="gate"><div class="split"><div>
-<label id="drop" tabindex="0"><input style="display:none" id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><b>＋　选图自动评估</b><small>点击、拖放或粘贴图片 · 最多 6 张<br>本地分析，不上传 · 同一资产多视图</small><span id="count"></span></label><div id="uploadMsg" role="status"></div><div id="instant" hidden><b id="quick"></b><p id="range"></p><div id="evidence"></div><div class="actions"><a class="primary" href="#A">查看完整评估 ↓</a><a href="#H">导出报告</a></div></div><button id="recalc" hidden>重新初评</button><div id="photos"></div><small>按画面边缘、色区与制作条件进行规则估算，不识别物体类别或实际拓扑。默认建筑，请核对资产类别。</small></div>
+<label id="drop" tabindex="0"><input style="display:none" id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><b>＋　选图自动评估</b><small>点击、拖放或粘贴图片 · 最多 6 张<br>本地分析，不上传 · 同一资产多视图</small><span id="count"></span></label><div id="uploadMsg" role="status"></div><div id="instant" hidden><b id="quick"></b><p id="range"></p><div id="evidence"></div><div class="actions"><a class="primary" href="#A">查看完整评估 ↓</a><a href="#H">导出报告</a></div></div><button id="recalc" hidden>重新初评</button><div id="photos"></div><small>按画面边缘、色区与制作条件进行规则估算，不识别物体类别或实际拓扑。默认建筑；体育项目请在游戏类型中选择专项与资产。</small></div>
 <div><label>资产名称<input id="asset" placeholder="例如　海派单层建筑"></label>
-<div class="cols"><label>资产类别<select id="kind"><option>建筑</option><option>场景道具</option><option>硬表面机械</option><option>角色</option><option>自然植被</option></select></label><label>目标平台<select id="platform"><option>PC</option><option>移动端</option><option>主机</option></select></label></div>
-<div class="cols"><label>景别<select id="shot"><option>近景</option><option selected>中景</option><option>远景</option><option>跨景别</option></select></label><label>摄像机视角<select id="view"><option selected>第三人称</option><option>第一人称</option><option>俯视 / 顶视</option><option>等距 / 斜俯视</option><option>横向侧视</option><option>固定镜头</option><option>自由旋转 / 检视</option><option>VR / XR</option></select></label></div><label>游戏类型<select id="genre"><option selected>通用</option><option>动作 / ARPG</option><option>开放世界 / RPG</option><option>策略 / SLG</option><option>MOBA</option><option>模拟经营</option><option>竞速</option><option>射击</option><option>横版平台</option><option>休闲 / 解谜</option></select></label><label>交付要求<input id="quality" value="商业游戏 · 标准 PBR"></label>
+<div class="cols"><label>资产类别<select id="kind"><option>建筑</option><option>场景道具</option><option>硬表面机械</option><option>角色</option><option>自然植被</option><option>生物 / 鱼类</option></select></label><label>目标平台<select id="platform"><option>PC</option><option>移动端</option><option>主机</option></select></label></div>
+<div aria-live="polite"><b id="focusPrice"></b><small id="band" style="display:block"></small></div><div class="cols"><label>景别<select id="shot"><option>近景</option><option selected>中景</option><option>远景</option><option>跨景别</option></select></label><label>摄像机视角<select id="view"><option selected>第三人称</option><option>转播 / 跟球</option><option>慢动作回放</option><option>水下追踪</option><option>第一人称</option><option>俯视 / 顶视</option><option>等距 / 斜俯视</option><option>横向侧视</option><option>固定镜头</option><option>自由旋转 / 检视</option><option>VR / XR</option></select></label></div><label>游戏类型 · 含体育专项<select id="genre"><option selected>通用</option><option>体育 · 钓鱼</option><option>体育 · 足球</option><option>体育 · 篮球</option><option>体育 · 其他</option><option>动作 / ARPG</option><option>开放世界 / RPG</option><option>策略 / SLG</option><option>MOBA</option><option>模拟经营</option><option>竞速</option><option>射击</option><option>横版平台</option><option>休闲 / 解谜</option></select></label><div id="sports" hidden><label>专项资产<select id="unit"><option value="0">通用</option></select></label><small id="scope"></small>
+<div class="cols"><label>独立原型数<input id="copies" type="number" min="1" max="10000" value="1" required></label><label>同屏数量<input id="onscreen" type="number" min="1" value="1" required></label></div>
+<label>参考资料完整度<select id="reference"><option>完整</option><option selected>部分</option><option>不足</option></select></label>
+<details open><summary>单件试行基准 · PC 中景第三人称</summary><div class="cols">
+<label>纯建模 h<input id="perModel" type="number" min="0" step="any" value="6" required></label><label>UV、烘焙、材质 h<input id="perSurface" type="number" min="0" step="any" value="4" required></label>
+<label>引擎与 LOD h<input id="perEngine" type="number" min="0" step="any" value="2" required></label><label>建模与材质细节 %<input id="custom" type="number" min="1" max="1000" value="100" required></label></div></details>
+<div class="cols"><label>额外换色 / 换号数<input id="variants" type="number" min="0" value="0" required></label><label>每个变体 h<input id="varH" type="number" min="0" step="any" value="1" required></label></div>
+<label><span id="testLabel"></span><input id="review" type="number" min="0" step="any" value="0" required></label>
+<small>图片仅辅助核对资料，工时以选定资产和下列制作条件为准。同屏数量影响性能检查，不按件重复计费。绑定、动画、物理与特效开发在 A 区另填。切换专项资产会重置上述工时和数量。</small></div>
+<label>交付要求<input id="quality" value="商业游戏 · 标准 PBR"></label>
 </div></div>
-<div class="scene"><b>制作重点 · 随选项更新</b><pre id="strategy"></pre><small id="effort"></small></div><details><summary>可选 · 项目深度复核、报告导入与案例</summary><div class="actions"><button class="primary" id="ask">复制 AI 评估指令</button><button id="openImport">导入项目结果</button><button id="demo">试用建筑案例</button></div>
+<div class="scene"><b>平台人天对照 · 含返工</b><div id="compare" aria-live="polite"></div>
+<pre id="breakdown"></pre><small>同一交付范围、按当前每日工时折算。以下系数为试行假设，非实测定额。移动端减少几何和材质工作，增加适配测试；主机预留画质模式验证。</small>
+<details><summary>校准平台系数 % 与计算说明</summary><table><thead><tr><th>平台</th><th>建模</th><th>材质</th><th>引擎</th></tr></thead><tbody><tr><td>PC</td><td><input type="number" id="rate00" min="1" max="1000" value="100" required aria-label="PC建模百分比"></td><td><input type="number" id="rate01" min="1" max="1000" value="100" required aria-label="PC材质百分比"></td><td><input type="number" id="rate02" min="1" max="1000" value="100" required aria-label="PC引擎百分比"></td></tr><tr><td>移动端</td><td><input type="number" id="rate10" min="1" max="1000" value="75" required aria-label="移动端建模百分比"></td><td><input type="number" id="rate11" min="1" max="1000" value="70" required aria-label="移动端材质百分比"></td><td><input type="number" id="rate12" min="1" max="1000" value="155" required aria-label="移动端引擎百分比"></td></tr><tr><td>主机</td><td><input type="number" id="rate20" min="1" max="1000" value="105" required aria-label="主机建模百分比"></td><td><input type="number" id="rate21" min="1" max="1000" value="110" required aria-label="主机材质百分比"></td><td><input type="number" id="rate22" min="1" max="1000" value="130" required aria-label="主机引擎百分比"></td></tr></tbody></table><p>以 PC 中景第三人称为基准。各环节工时 × 平台 × 景别 × 视角，最后加变体、联调和额外任务，再计返工。通用资产扣除建模后，余下工时按 70% 材质、30% 引擎暂分。体育专项可独立填写三项。已按目标端估算的工时可填入额外任务，避免重复折算。</p><button id="restoreRates">恢复试行系数</button></details></div><div class="scene"><b>制作重点 · 随选项更新</b><pre id="strategy"></pre><small id="effort"></small></div><details><summary>可选 · 项目深度复核、报告导入与案例</summary><div class="actions"><button class="primary" id="ask">复制 AI 评估指令</button><button id="openImport">导入项目结果</button><button id="demo">试用建筑案例</button></div>
 <p>复制指令后，点顶部「项目深度复核」，在项目中附图并发送指令。把返回的 JSON 贴回下方即可联动报告。网页不会上传图片或调用 API。</p>
 <details id="importPanel"><summary>粘贴 AI 结果或恢复本地报告</summary><textarea aria-label="项目评估内容" id="payload" placeholder="粘贴 JSON，或将普通文字作为评估原文附在报告后"></textarea><button id="apply">应用 JSON</button> <button id="append">仅附加原文</button><p id="feedback" role="status"></p></details></details>
 </section>
@@ -28,22 +39,22 @@ html{scroll-behavior:smooth;scroll-padding-top:60px}button,a{touch-action:manipu
 <details open><summary>八项评分 · 1 低至 5 高，参考图越缺失分越高。调分会联动等级，手选等级可锁定</summary><div class="cols" id="scoreBox"></div><small>试行分段按总分 8–12 / 13–17 / 18–23 / 24–29 / 30–35 / 36–40 对应 D 至 SS。可手动覆盖。</small></details>
 <nav aria-label="选择等级"></nav><p id="hint"></p>
 <div class="cols">
-<label>纯建模（含在基础内）<input id="model" type="number" min="0" step="any" required></label>
-<label>完整资产基础 h<input id="base" type="number" min="0.01" step="any" required></label>
+<label>基准建模 h（已含）<input id="model" type="number" min="0" step="any" required></label>
+<label>单件基准 h（PC 中景）<input id="base" type="number" min="0.01" step="any" required></label>
 <label>额外任务 h<input id="extra" type="number" min="0" step="any" value="0" required></label>
 <label>审核返工 %<input id="reserve" type="number" min="0" step="any" value="20" required></label>
 <label>每日有效工时 h<input id="daily" type="number" min="0.1" max="24" step="any" value="8" required></label><div><p id="work"></p><button id="reset">重置工时</button></div></div>
 <details><summary>查看六档工时参考</summary><table><thead><tr><th>等级</th><th>建模 h</th><th>完整 h</th></tr></thead><tbody id="grades"></tbody></table></details></aside>
 <section id="B"><h2><b>B</b>参考图结构拆解</h2><label>可见事实<textarea id="facts" placeholder="由评估人填写或从项目导入"></textarea></label><label>合理推测 / 模块建议<textarea id="parts"></textarea></label><label>未知信息 / 待确认<textarea id="unknown"></textarea></label></section>
 <section id="C"><h2><b>C</b>技术规格建议</h2><textarea aria-label="技术规格" id="spec"></textarea><small>预算需按镜头距离、引擎和同屏数量实测。切换模板前请导出当前报告。</small><div class="actions"><button id="template">按类别与平台重填建议</button></div></section>
-<section id="D"><h2><b>D</b>分阶段生产计划</h2><p>基础工时分为十个阶段，额外任务与返工单列。阶段名称和权重可调，默认分配为试行值。</p><table><thead><tr><th>阶段与交付内容</th><th style="width:24%">权重</th><th>工时 h</th></tr></thead><tbody id="stages"></tbody></table><p id="subtotal"></p></section>
+<section id="D"><h2><b>D</b>分阶段生产计划</h2><p>基础工时分为十个阶段，额外任务与返工单列。权重在建模（1–4）、材质（5–7）、引擎（8–10）各组内分配。组内全零时均分。</p><table><thead><tr><th>阶段与交付内容</th><th style="width:24%">权重</th><th>工时 h</th></tr></thead><tbody id="stages"></tbody></table><p id="subtotal"></p></section>
 <section id="E"><h2><b>E</b>技术风险</h2><pre id="conflict"></pre><textarea aria-label="技术风险" id="risk"></textarea></section>
 <section id="F"><h2><b>F</b>AI 额度优化建议</h2><textarea aria-label="AI 建议" id="advice"></textarea><small>按账号实际可用模型和思考级别手动选择。项目成员的访问权限与额度各自独立。</small></section>
 <section id="G"><div class="row"><h2><b>G</b>最终验收清单</h2><b id="progress"></b></div><div id="sceneChecks"></div><div id="tasks"></div><div class="actions"><input id="item" placeholder="增加项目专属验收条件" aria-label="新验收条件"><button id="add">添加条件</button></div></section>
 <section id="H"><h2><b>H</b>项目管理摘要</h2><pre id="summary"></pre><label>制作人 / 熟练度<input id="artist" value="熟练美术"></label><div class="cols"><label>实际总工时 h<input type="number" min="0" step="any" id="actual"></label><label>其中实际返工 h<input type="number" min="0" step="any" id="rework"></label></div>
 <label>偏差原因与评估原文<textarea id="notes"></textarea></label><p id="delta"></p>
 <small>仅对比同类型、同规格资产。试行结果需负责人复核，不能直接用于绩效考核。</small><div class="actions"><button class="primary" id="copy">复制完整报告</button><button id="txt">下载 TXT</button><button id="json">导出可恢复 JSON</button><button id="print">打印 / PDF</button></div><p>刷新前请导出。报告仅含文字与数字，不含图片。</p></section>
-<footer>3D ART WORKBENCH V3.2　 /　团队试行版</footer><pre id="report"></pre></main><div id="flash" role="status"></div>
+<footer>3D ART WORKBENCH V3.3　 /　团队试行版</footer><pre id="report"></pre></main><div id="flash" role="status"></div>
 <script>
 const $=id=>document.getElementById(id),val=id=>$(id).value,put=(id,v)=>$(id).textContent=v;
 const grades=['D','C','B','A','S','SS'],ranges=['1–4','4–8','8–24','24–64','64–160','160–400+'],models=['0.5–2','2–4','4–12','12–32','32–80','80–200+'],names=['几何结构复杂度','曲面及雕刻难度','零部件数量','拓扑与布线要求','UV 及贴图复杂度','材质表现难度','引擎性能约束','参考图缺失程度'];
@@ -54,7 +65,88 @@ const modules=[
 ['头部、躯干、服装、头发和配饰。','按变形需求布线，肩肘膝预留环线，皮肤与头发分材质。绑定、动画另计。','关节塌陷 → 极限姿势测试；发片穿插 → 多角度检查。'],
 ['根部、主干、枝条、叶簇与地表过渡。','叶片图集留扩边，分层设置风动权重，远距测试简化叶片。','透明过绘 → 减少交叠；远景闪烁 → 检查 mip 与裁切阈值。']];
 const steps=['参考与尺寸确认','白盒与比例','主体建模','细节与拓扑','UV 与排布','法线与 AO 烘焙','PBR 材质','引擎导入与碰撞','LOD 与性能检查','验收与归档'],weights=[5,10,23,17,10,8,15,5,4,3],checks=['比例、轮廓及关键尺寸与已确认参考一致','拓扑、法线和命名通过检查','UV 密度统一，无非预期重叠','烘焙无明显穿插、黑斑或接缝','PBR 贴图通道、色彩空间正确','轴心、碰撞与 LOD 切换正常','目标设备性能与内存预算通过实测','源文件、贴图和引擎预制件归档'];
-const fields='asset kind platform shot genre view quality model base extra reserve daily facts parts unknown spec risk advice artist actual rework notes'.split(' '),keys='ABCDEFGH'.split(''),titles=[...document.querySelectorAll('h2')].map(h=>h.textContent.slice(1));
+modules.push(['躯干、眼部、鳍与鳞片','优先保证游动轮廓和尾部变形，控制鱼鳍透明排序。','弯曲时鳞片拉伸，需按游动姿势验收。']);
+const sports={
+'体育 · 钓鱼':[
+['鱼类 / 单一鱼种',5,14,12,4,1,'躯干、鳞片、鱼鳍、鱼眼、鳃盖','鳞片按生长方向铺设，鱼鳍单独处理透明边界，预留摆尾环线。','水下与出水两套光照下检查鳞片高光和鳍边；弯曲时腹部不塌陷','游动与出水姿态检查'],
+['钓竿 / 单支',2,6,4,2,1,'竿节、导环、握把、轮座','校准握点、竿稍与导环中心，区分展示模型和持竿视图。','抛投及弯曲时导环不漂浮；远景竿稍不闪烁','弯曲权重与挂点检查'],
+['渔轮 / 单件',2,10,6,3,1,'线杯、摇臂、握丸、轮脚','按真实旋转轴拆件，区分金属、橡胶与喷漆。','收线时摇臂无穿插；线杯与出线点对齐','收线活动件联调'],
+['拟饵 / 浮漂',1,3,3,1,1,'饵体、涂装、连接环或漂尾','近景保留轮廓，远距以可读性优先，透明材质控制过绘。','水线附近可辨；转动及入水时无明显排序错误','入水效果联调'],
+['钓点 / 单段岸线',0,20,16,8,1,'岸坡、岩石、植被、近水边缘','以一个可复用岸段计，分离干湿带和水下过渡，控制草簇透明覆盖。','站位与水线吻合；低角度镜头无岸底破面','水位变化与碰撞联调'],
+['水体 / 单套材质',1,1,9,6,1,'水面网格、法线、深浅色、泡沫遮罩','基于现有水体着色器制作一套参数，分别验证水上反射和水下透视。','鱼线和鱼体在水面交界可见；低画质无异常黑边','反射与水下切换测试'],
+['钓手 / 单套角色',3,36,26,10,1,'头手、服装、背带、鞋靴','按现有骨架准备，第一人称加查手臂和袖口，服装预留抬臂空间。','持竿手指与握把贴合；抛投时背带不穿身','持竿与抛投姿势检查']],
+'体育 · 足球':[
+['球员 / 单套角色',3,38,28,10,22,'头发、头脸、身体、球衣、球裤、球袜和球鞋','按共用骨架做一位球员，号码独立遮罩，比赛与回放分档处理。','冲刺、抬腿和铲球无明显塌陷；远景球衣可辨','动作与回放联调'],
+['足球 / 单款',1,2,3,1,1,'球体、拼片、缝线、印花','标准球体保证旋转轮廓，接缝优先烘焙，核对碰撞中心。','高速滚动时印花不跳动；远景传球时球体清晰','滚动与接触测试'],
+['球门 / 含球网',2,6,4,3,2,'门柱、横梁、支撑、网面','网面独立，按距离切换几何与透明网格，核对球门线和碰撞。','斜视网格无明显摩尔纹；进球镜头无遮挡','球网形变与碰撞联调'],
+['草坪 / 单块比赛场地',0,6,14,6,1,'场地、草纹、标线、边界','按项目尺寸图校线，近景草叶与远景底色分层，标线独立控制。','转播平移时标线连续，回放草叶不穿脚','草坪受光与踩踏测试'],
+['球场 / 单套看台模块',0,20,14,8,1,'台阶、座椅、围栏、通道、广告位','仅计一组可复用看台，不含全场装配和人群。规划实例化与分区合批。','远景座椅无条纹；转播扫场时模块接缝无跳变','看台批量拼接测试'],
+['球衣 / 单套版型',3,6,6,3,22,'上衣、球裤、号码和队徽遮罩','复用角色身体，区分版型与仅换色版本，保留换号通道。','拉伸时号码不变形；主客队在远景可区分','球衣权重测试'],
+['球鞋 / 一双',1,7,5,2,2,'鞋面、鞋带、鞋底与鞋钉','以一双为单位，左右脚检查标志方向，鞋钉按景别保留。','落脚时鞋底与草坪接触准确；弯折处无黑线','脚部姿态检查']],
+'体育 · 篮球':[
+['球员 / 单套角色',3,40,30,10,10,'头脸、发型、裸露皮肤、球衣、护具与球鞋','按共用骨架做一位球员，保留肩肘变形环线和持球手型，区分皮肤与汗膜。','举臂投篮时肩部不塌陷；手掌持球位置正确','投篮与运球联调'],
+['篮球 / 单款',1,2,3.5,1,1,'球体、沟槽、颗粒皮纹、印花','保持球形，沟槽与细颗粒按景别拆分法线频率，校准球心。','旋转时皮纹无明显闪烁；落地与手掌接触无悬浮','运球与反弹测试'],
+['篮架 / 含篮网',2,10,6,4,2,'篮板、篮圈、网绳、支臂和护垫','玻璃与标线分层，校准篮圈和碰撞中心，篮网独立。','篮下视角玻璃排序正确；球穿网时网口对位','篮网形变与玻璃测试'],
+['球场 / 单块地板',0,4,12,5,1,'拼木、场地线、标志、清漆反射层','参考项目场地尺寸，分开木纹、标线、徽标和粗糙度，控制反射强度。','底线视角反射不淹没标线；转播横移无纹理闪烁','球馆灯光与反射测试'],
+['球馆 / 单套看台模块',0,18,14,8,1,'座椅、通道、围栏、屏幕与灯带','按一个看台模块估算，不含完整场馆。分开屏幕发光与静态结构。','快速切镜不丢模块；屏幕亮度不压过球员','看台拼接与屏幕测试'],
+['球衣 / 单套版型',3,5,6,3,10,'背心、球裤、侧条和号码','区分球衣网眼与图案，腋下预留投篮形变空间。','举臂时腋下无穿插；远距号码清晰','球衣变形测试'],
+['球鞋 / 一双',1,8,6,2,2,'鞋底、编织鞋面、鞋带、侧标','近景突出鞋底层次，比赛镜头保留色块，核对左右脚纹样。','急停、起跳和落地时鞋底无穿地；侧标未镜像','脚部变形与接地测试']],
+'体育 · 其他':[
+['通用运动器材',1,5,4,2,1,'主体、连接件、表面标记','按项目尺寸与运动路径校验接触位置。','实际运动中轮廓清楚、接触准确','运动接触测试'],
+['运动员',3,32,24,8,1,'身体、服装、装备','沿主要运动方向复核拓扑与变形。','极限姿势无明显穿插','专项动作测试'],
+['场地模块',0,10,10,4,1,'地面、标线、边界','按场地设计图核对边界和通行空间。','常用镜头下标线完整','场地拼接检查']]};
+const modes=['PC','移动端','主机'],rates=[[100,100,100],[75,70,155],[105,110,130]];
+const sportsFields=['unit','copies','variants','varH','onscreen','review','reference','custom','perModel','perSurface','perEngine'];
+const rateKeys=modes.flatMap((_,i)=>[0,1,2].map(j=>'rate'+i+j));
+function profile(x){return sports[x.genre]?.[+x.unit]}
+function rateRow(x,platform){return [0,1,2].map(j=>Number(x['rate'+modes.indexOf(platform)+j])/100)}
+function budget(x,platform=x.platform){
+ const s=profile(x),coeff=rateRow(x,platform);
+ const shot={'远景':[.6,.65,.9],'近景':[1.2,1.3,1.1],'中景':[1,1,1],'跨景别':[1.2,1.2,1.5]}[x.shot];
+ const camera={'第一人称':[1.08,1.08,1.1],'自由旋转 / 检视':[1.15,1.12,1.15],'VR / XR':[1.1,1.05,1.4],'俯视 / 顶视':[.9,.95,1],'等距 / 斜俯视':[.94,1,1],'固定镜头':[.9,1,1],'转播 / 跟球':[1,1,1.2],'水下追踪':[1,1.12,1.2],'慢动作回放':[1.08,1.1,1.2]}[x.view]||[1,1,1];
+ const n=s?+x.copies:1;
+ const raw=s?[+x.perModel,+x.perSurface,+x.perEngine]:[+x.model,(x.base-x.model)*.7,(x.base-x.model)*.3];
+ const detail=s?Number(x.custom)/100:1;
+ const adj=raw.map((v,i)=>v*n*coeff[i]*shot[i]*camera[i]*(i<2?detail:1));
+ const variant=s?x.variants*x.varH:0;
+ const test=s?Number(x.review):0;
+ const base=adj.reduce((a,b)=>a+b,0),net=base+variant+test+Number(x.extra),total=net*(1+x.reserve/100);
+ return {adj,base,variant,test,total,work:net*x.reserve/100,days:total/x.daily,net,shot,camera}
+}
+function calcSport(x){
+ const s=profile(x);if(!s)return;
+ const ref=[+x.perModel,+x.perSurface,+x.perEngine],unit=ref.reduce((a,b)=>a+b,0),g=[4,8,24,64,160,Infinity].findIndex(h=>unit<h);
+ const difficulty=[[1,1,1,1,1,2,2,2],[2,2,1,2,2,2,2,2],[3,2,3,3,3,3,2,2],[3,3,4,3,4,4,3,2],[4,4,4,5,4,5,4,2],[5,5,5,5,5,5,5,3]][g<0?0:g];
+ const score=[...difficulty];score[7]=({完整:1,部分:3,不足:5})[x.reference];score[6]=Math.min(5,score[6]+Number(+x.onscreen>=10));
+ arr(i=>$('s'+i).value=score[i]);grade=[12,17,23,29,35,40].findIndex(m=>score.reduce((a,b)=>a+b,0)<=m);manual=false;
+ $('model').value=x.perModel;$('base').value=+unit.toFixed(4);
+}
+function sportUI(x,reset=false){
+ const list=sports[x.genre];$('sports').hidden=!list;$('kind').disabled=!!list;for(const k of sportsFields.slice(1))$(k).disabled=!list;
+ $('base').readOnly=$('model').readOnly=!!list;
+ $('unit').replaceChildren();if(!list){$('unit').append(new Option('通用','0'));return}
+ list.forEach((s,i)=>$('unit').append(new Option(s[0],String(i))));$('unit').value=x.unit;
+ const s=profile(x);$('kind').selectedIndex=s[1];
+ if(reset){
+ ['perModel','perSurface','perEngine','onscreen'].forEach((k,i)=>$(k).value=s[2+i]);
+ $('variants').value=0;$('copies').value=1;$('varH').value=1;$('custom').value=100;$('review').value=0;
+ }
+ put('scope',s[6]+'。按一个独立原型计。');put('testLabel',s[9]+' h（整批另计）');
+}
+function sportTemplate(){
+ const x=snapshot(),s=profile(x);if(!s)return;
+ calcSport(x);$('parts').value=s[6];$('spec').value=s[7];$('risk').value=s[8];
+ $('unknown').value='待核对尺寸图、最近镜头、现有模板和同屏压力。完整绑定、动作制作、物理开发、专用着色器开发及场馆总装需另计。';
+ put('source','体育专项 · 单件评级 / 整批排期');
+}
+function describe(x){
+ const s=profile(x),out=budget(x);
+ const prices=modes.map(m=>{const z=budget(x,m);return m+' '+z.total.toFixed(2)+' h / '+z.days.toFixed(2)+' 人天'}).join('　');
+ const note=s?s[0]+' · 原型 '+x.copies+' 件 ×（建模 '+x.perModel+' + 材质与 UV '+x.perSurface+' + 引擎 '+x.perEngine+' h） · 细节 '+x.custom+'% · 同屏 '+x.onscreen+' · 参考 '+x.reference+'\n换色 / 换号 '+x.variants+' × '+x.varH+' h，'+s[9]+' '+x.review+' h\n':'';
+ return note+'景别 × '+out.shot.join(' / ')+' · 视角 × '+out.camera.join(' / ')+'\n平台系数（建模 / 材质 / 引擎） '+rateRow(x,x.platform).map(r=>Math.round(100*r)+'%').join(' / ')+'\n适配后建模、材质与引擎工时分别为 '+out.adj.map(v=>v.toFixed(2)).join(' / ')+' h\n'+prices
+}
+
+const fields='asset kind platform shot genre view quality model base extra reserve daily facts parts unknown spec risk advice artist actual rework notes'.split(' ').concat(sportsFields,rateKeys),keys='ABCDEFGH'.split(''),titles=[...document.querySelectorAll('h2')].map(h=>h.textContent.slice(1));
 let grade=2,suggest=2,manual=false,report='',timer,valid=false;
 function flash(t){put('flash',t);clearTimeout(timer);timer=setTimeout(()=>put('flash',''),3200)}
 function addTask(t,on=false,target="tasks"){const l=document.createElement('label'),c=document.createElement('input'),s=document.createElement('span');c.type='checkbox';c.checked=on;s.textContent=t;l.append(c,s);$(target).append(l)}
@@ -75,6 +167,10 @@ shot:{
 '远景':['优先剪影和大色块，合并小件，试验低模或替身。','远景运动时无细线闪烁或显著跳变'],
 '跨景别':['先定最近和最远画面占比，分档制作 LOD 并验证衔接。','连续推拉镜头无显著跳变或贴图迟载']},
 genre:{
+'体育 · 钓鱼':['留意水上、水下和展示状态的材质变化。','水线和关键接触点符合镜头要求'],
+'体育 · 足球':['同时核对转播机位与回放镜头，按场景区分远近资源。','传球和切镜时主体可读'],
+'体育 · 篮球':['按快速攻防和篮下近景检查轮廓及反光。','跟球移动时主体不被高光干扰'],
+'体育 · 其他':['核对专项动作、运动器材和比赛尺度。','专项镜头下动作与器材接触正确'],
 '通用':['先在真实关卡确认交互面和背景面的优先级。','实际玩法下交互对象清晰可辨'],
 '动作 / ARPG':['明确移动空间、碰撞边界和交互接触面。','快速转向及闪避时无明显遮挡'],
 '开放世界 / RPG':['拆成可复用模块，远区合并，规划流送边界。','跨区移动时无断层或明显迟载'],
@@ -86,6 +182,9 @@ genre:{
 '横版平台':['先做可通行轮廓，区分前后景明度并规划视差层。','落点和背景层次可清楚区分'],
 '休闲 / 解谜':['突出操作反馈和状态变化，简化干扰细节。','所有关键状态在目标屏幕尺寸可区分']},
 view:{
+'转播 / 跟球':['优先保障远距离辨识和高速横移稳定性。','快速摇镜时轮廓与标线不闪烁'],
+'慢动作回放':['复核近距离接触、细节和变形连续性。','逐帧检查碰撞和细节过渡'],
+'水下追踪':['按水深和浑浊程度测试对比，检查透明顺序。','不同水深下轮廓与透明表现稳定'],
 '第三人称':['检查角色周边与跟随镜头路径，处理镜头碰撞。','绕行和贴墙时视线不被意外遮挡'],
 '第一人称':['核对眼高、视野边缘和低角度可见面，补足贴脸细节。','转头和贴近时看不到空壳或破面'],
 '俯视 / 顶视':['优先顶面、屋顶及投影轮廓，评估遮挡淡出。','顶面能区分方向，关键对象未被遮住'],
@@ -105,45 +204,74 @@ function direction(x){
  if(x.genre==='策略 / SLG'&&x.shot==='近景')tip.push('单体展示与大规模同屏分开验收，避免全场共用展示模型。');
  if(x.view==='自由旋转 / 检视')tip.push('不可按单一主视面删减背面。');
  if(x.genre==='开放世界 / RPG'&&x.shot==='跨景别')tip.push('分别验证步行接近与快速跨区加载。');
- const spec=list.map((r,i)=>x[dims[i]]+' · '+r[0]).join('\n');
+ let spec=list.map((r,i)=>x[dims[i]]+' · '+r[0]).join('\n');
+ const s=profile(x);
+ if(s){spec+='\n'+s[0]+' · '+s[7];tip.push(s[8]+'。同屏 '+x.onscreen+' 件，需按实际设备测试。');if(x.reference!=='完整')tip.push('参考资料'+x.reference+'，开工前补齐背面、尺寸与动态状态。')}
  const risk=tip.join('\n')||'优先在目标平台复现实际镜头与同屏密度，检查遮挡、画面细节和性能预算。';
  const labor=({近景:'复核倒角、材质与近距细化工时',中景:'按常规制作量起算',远景:'可酌减不可见细节工时，保留远景验证',跨景别:'另估多档 LOD 和过渡测试'})[x.shot]+(['策略 / SLG','MOBA','模拟经营'].includes(x.genre)?'，预留密集同屏验证':'')+(['VR / XR','自由旋转 / 检视'].includes(x.view)?'，增加多角度复核':'')+(x.platform==='移动端'?'，预留真机优化':'')+'。';
- return {spec,risk,labor,checks:list.map((r,i)=>({text:x[dims[i]]+' · '+r[1],done:false}))}
+ return {spec,risk,labor,checks:list.map((r,i)=>({text:x[dims[i]]+' · '+r[1],done:false})).concat(s?[{text:s[8],done:false},{text:'目标平台同屏 '+x.onscreen+' 件进行帧耗与内存测试',done:false}]:[])}
 }
 function refreshContext(flags=[]){
  const x=snapshot(),p=direction(x);
  $('sceneChecks').replaceChildren();p.checks.forEach((c,i)=>addTask(c.text,flags[i]===true,'sceneChecks'));
- put('strategy',p.spec);put('conflict',p.risk);put('effort',p.labor+' 在 A 区调整基础或额外工时，系统不叠加固定倍率。');
+ put('strategy',p.spec);put('conflict',p.risk);put('effort',p.labor+' 详见上方平台分项估算。');
 }
 
 function render(){
  const x=snapshot(),p=direction(x);x.checks=tasks('sceneChecks').concat(x.checks);const sum=x.scores.reduce((a,b)=>a+b,0);suggest=[12,17,23,29,35,40].findIndex(m=>sum<=m);
  put('suggest',sum+'/40 · 建议 '+grades[suggest]+' 级'+(manual?' · 已手动指定或导入':''));arr(i=>put('v'+i,x.scores[i]));
  grades.forEach((g,i)=>$('g'+i).setAttribute('aria-pressed',grade===i));put('outG',x.grade);put('hint','建模 '+models[grade]+' h　/　完整资产 '+ranges[grade]+' h · 切换等级重置基础及建模工时');
- const b=+x.base,e=+x.extra,w=(b+e)*x.reserve/100,t=b+e+w,d=t/x.daily,ws=x.stages.map(z=>z.weight),done=x.checks.filter(c=>c.done).length;
+ const z=budget(x),b=z.base,e=+x.extra+z.variant+z.test,w=z.work,t=z.total,d=z.days,ws=x.stages.map(z=>z.weight),done=x.checks.filter(c=>c.done).length;
  put('progress',done+' / '+x.checks.length);
- valid=[...document.querySelectorAll('input[type=number]')].every(i=>i.validity.valid)&&+x.model<=b&&ws.some(v=>v>0)&&Number.isFinite(ws.reduce((a,b)=>a+b,0))&&Number.isFinite(d)&&(!x.rework||x.actual!==''&&+x.rework<=+x.actual);
+ valid=[...document.querySelectorAll('input[type=number]')].every(i=>i.validity.valid)&&+x.model<=+x.base&&b>0&&ws.some(v=>v>0)&&Number.isFinite(ws.reduce((a,b)=>a+b,0))&&Number.isFinite(d)&&(!x.rework||x.actual!==''&&+x.rework<=+x.actual);
  for(const k of ['copy','txt','json','print'])$(k).disabled=!valid;
- const hours=valid?distribute(b,ws):steps.map(()=>0);
- hours.forEach((h,i)=>{put('h'+i,valid?h.toFixed(2):'—');$('bar').children[i].style.flex=ws[i]});
+ const groups=[[0,1,2,3],[4,5,6],[7,8,9]],hours=steps.map(()=>0);
+ if(valid){
+ const totals=distribute(b,z.adj);
+ groups.forEach((ids,j)=>{const a=ids.map(i=>ws[i]);const chunk=distribute(totals[j],a.some(v=>v>0)?a:a.map(()=>1));ids.forEach((i,l)=>hours[i]=chunk[l])})
+ }
+ $('compare').replaceChildren();
+ if(valid)for(const m of modes){const price=budget(x,m),box=document.createElement('div');box.className=m===x.platform?'current':'';box.innerHTML=m+'<b>'+price.days.toFixed(2)+' 人天</b>'+price.total.toFixed(2)+' h';$('compare').append(box)}
+ put('breakdown',valid?describe(x).split('\n').slice(0,-1).join('\n'):'请检查数字输入');
+ put('focusPrice',valid?x.platform+' · '+t.toFixed(2)+' h　/　'+d.toFixed(2)+' 人天':'请检查输入');
+ if(valid&&profile(x)){const spread=({完整:0.1,部分:0.2,不足:0.35})[x.reference];const margin=z.base*spread*(1+x.reserve/100)/x.daily;
+ put('band','若基础制作量上下浮动 '+Math.round(spread*100)+'%，约 '+(d-margin).toFixed(2)+'–'+(d+margin).toFixed(2)+' 人天。仅作排期情景参考。');}else put('band','');
+ if(profile(x)){put('hint','专项按单件评难度、整批算工时。调整基础请编辑上方三项制作工时。');}
+ 
+ hours.forEach((h,i)=>{put('h'+i,valid?h.toFixed(2):'—');$('bar').children[i].style.flex=h});
  put('total',valid?t.toFixed(2).replace(/(\.\d)0$/,'$1')+' h':'—');put('days',valid?d.toFixed(2):'—');put('plan',valid?Math.ceil(+d.toPrecision(14))+' 工作日':'—');
  if(!valid){report='';['report','subtotal','delta'].forEach(k=>put(k,''));put('work','请检查输入');put('summary','请检查工时、每日时长和权重。建模不能超过基础，实际返工不能超过实际总工时。');return}
- put('work','含返工 '+w.toFixed(2)+' h');put('subtotal','基础 '+b+' h + 额外 '+e+' h + 返工 '+w.toFixed(2)+' h = '+t.toFixed(2)+' h');
+ put('work','含返工 '+w.toFixed(2)+' h');put('subtotal','适配后基础 '+b.toFixed(2)+' h + 额外 '+e.toFixed(2)+' h + 返工 '+w.toFixed(2)+' h = '+t.toFixed(2)+' h');
  put('delta',x.actual===''?'填写实际工时后可查看偏差。':'实际 '+x.actual+' h，较预计偏差 '+(+x.actual-t).toFixed(2)+' h（'+((+x.actual/t-1)*100).toFixed(1)+'%），其中返工 '+(x.rework?x.rework+' h':'未记录'));
- put('summary',[x.asset||'未命名资产',x.kind,x.platform,x.shot,x.genre,x.view,x.quality,x.grade+' 级'].join(' · ')+'\n'+$('subtotal').textContent+'\n'+d.toFixed(2)+' 人天，单人 '+$('plan').textContent+'（不含等待）。验收 '+$('progress').textContent+'。');
- const sections=[$('summary').textContent+'\n建模 '+x.model+' h（已含） · 返工 '+x.reserve+'% · 每日 '+x.daily+' h\n'+names.map((n,i)=>n+' '+x.scores[i]).join(' / '),'可见事实：'+(x.facts||'未核实')+'\n合理推测：'+x.parts+'\n未知信息：'+x.unknown,p.spec+'\n'+x.spec,p.labor+'\n'+x.stages.map((s,i)=>(i+1)+'. '+s.name+' '+hours[i].toFixed(2)+' h').join('\n'),p.risk+'\n'+x.risk,x.advice,x.checks.map(c=>(c.done?'☑ ':'□ ')+c.text).join('\n'),$('summary').textContent+'\n'+x.artist+' · '+$('delta').textContent+'\n'+x.notes];
- report='3D ART WORKBENCH V3.2 · '+$('source').textContent+' · 试行估算，需复核\n\n'+sections.map((v,i)=>keys[i]+' '+titles[i]+'\n'+v).join('\n\n');put('report',report)
+ put('summary',[x.asset||'未命名资产',profile(x)?.[0]||x.kind,x.platform,x.shot,x.genre,x.view,x.quality,x.grade+' 级'].join(' · ')+'\n'+$('subtotal').textContent+'\n'+d.toFixed(2)+' 人天，单人 '+$('plan').textContent+'（不含等待）。验收 '+$('progress').textContent+'。');
+ const sections=[$('summary').textContent+'\n建模 '+z.adj[0].toFixed(2)+' h（已含） · 返工 '+x.reserve+'% · 每日 '+x.daily+' h\n'+names.map((n,i)=>n+' '+x.scores[i]).join(' / '),'可见事实：'+(x.facts||'未核实')+'\n合理推测：'+x.parts+'\n未知信息：'+x.unknown,p.spec+'\n'+x.spec,describe(x)+'\n'+$('band').textContent+'\n'+p.labor+'\n'+x.stages.map((s,i)=>(i+1)+'. '+s.name+' '+hours[i].toFixed(2)+' h').join('\n'),p.risk+'\n'+x.risk,x.advice,x.checks.map(c=>(c.done?'☑ ':'□ ')+c.text).join('\n'),$('summary').textContent+'\n'+x.artist+' · '+$('delta').textContent+'\n'+x.notes];
+ report='3D ART WORKBENCH V3.3 · '+$('source').textContent+' · 试行估算，需复核\n\n'+sections.map((v,i)=>keys[i]+' '+titles[i]+'\n'+v).join('\n\n');put('report',report)
 }
 keys.forEach((k,i)=>$('jump').insertAdjacentHTML('beforeend','<a href="#'+k+'">'+k+' '+['总览','结构','规格','计划','风险','AI','验收','管理'][i]+'</a>'));
 arr(i=>$('scoreBox').insertAdjacentHTML('beforeend','<label>'+names[i]+' <b id="v'+i+'"></b><input id="s'+i+'" type="range" min="1" max="5" value="'+[3,2,3,2,3,3,2,2][i]+'"></label>'));
-grades.forEach((g,i)=>{document.querySelector('nav').insertAdjacentHTML('beforeend','<button id="g'+i+'">'+g+'</button>');$('grades').insertAdjacentHTML('beforeend','<tr><td>'+g+'</td><td>'+models[i]+'</td><td>'+ranges[i]+'</td></tr>');$('g'+i).onclick=()=>{manual=true;preset(i);render()}});
+grades.forEach((g,i)=>{document.querySelector('nav').insertAdjacentHTML('beforeend','<button id="g'+i+'">'+g+'</button>');$('grades').insertAdjacentHTML('beforeend','<tr><td>'+g+'</td><td>'+models[i]+'</td><td>'+ranges[i]+'</td></tr>');$('g'+i).onclick=()=>{manual=true;if(profile(snapshot()))grade=i;else preset(i);render()}});
 steps.forEach((s,i)=>{$('bar').append(document.createElement('i'));$('stages').insertAdjacentHTML('beforeend','<tr><td><input id="n'+i+'" aria-label="阶段 '+(i+1)+'" value="'+s+'"></td><td><input id="w'+i+'" aria-label="权重 '+(i+1)+'" type="number" min="0" required step="any" value="'+weights[i]+'"></td><td id="h'+i+'"></td></tr>')});
 checks.forEach(c=>addTask(c));preset(2);template();refreshContext();render();
-document.addEventListener('input',ev=>{if(ev.target.type==='range'&&!manual){render();if(suggest!==grade)preset(suggest)}render()});
-$('auto').onclick=()=>{manual=false;preset(suggest);render()};
-$('reset').onclick=()=>{preset(grade);$('extra').value=0;$('reserve').value=20;$('daily').value=8;render()};
-$('template').onclick=()=>{if(confirm('重填模块、未知信息、规格、风险与 AI 建议？')){template();render()}};
-for(const k of ['kind',...dims])$(k).onchange=()=>{refreshContext();if(autoImage){localAssess();return}if(k!=='kind'&&k!=='platform'){render();return}if($('source').textContent.startsWith('手动')&& !$('facts').value&&!changed)template();else flash('类别或平台有变，建议复核技术规格');render()};
+document.addEventListener('input',ev=>{if(ev.target.type==='range'&&!manual){render();if(profile(snapshot()))grade=suggest;else if(suggest!==grade)preset(suggest)}render()});
+$('auto').onclick=()=>{manual=false;if(profile(snapshot()))grade=suggest;else preset(suggest);render()};
+$('reset').onclick=()=>{if(profile(snapshot())){sportUI(snapshot(),true);sportTemplate();refreshContext()}else preset(grade);$('extra').value=0;$('reserve').value=20;$('daily').value=8;render()};
+$('template').onclick=()=>{if(profile(snapshot())){sportTemplate();refreshContext();render();return}if(confirm('重填模块、未知信息、规格、风险与 AI 建议？')){template();render()}};
+let lastSport=false;
+function updateSport(reset){
+ const x=snapshot();sportUI(x,reset);lastSport=!!profile(x);
+ if(lastSport){sportTemplate();if(reset){$('tasks').replaceChildren();checks.forEach(c=>addTask(c));if(!samples.size)$('facts').value='';}if(autoImage)localAssess()}
+ refreshContext();render();syncResult()
+}
+$('restoreRates').onclick=()=>{rateKeys.forEach((k,i)=>$(k).value=rates[Math.floor(i/3)][i%3]);render();syncResult()};
+$('unit').onchange=()=>updateSport(true);
+for(const k of sportsFields.slice(1))$(k).oninput=()=>{if(sports[val('genre')]){calcSport(snapshot());refreshContext();render();syncResult()}};
+for(const k of ['kind',...dims])$(k).onchange=()=>{
+ if(k==='genre'){
+ if(sports[val('genre')]){$('unit').replaceChildren(new Option('','0'));$('unit').value='0';updateSport(true);return}
+ if(lastSport){lastSport=false;$('unit').value='0';sportUI(snapshot());preset(2);grade=2;arr(i=>$('s'+i).value=initial.scores[i]);$('kind').value=initial.kind;template();put('source','手动评估 · 试行参考')}
+ }
+ refreshContext();if(profile(snapshot())){render();syncResult();return}
+ if(autoImage){localAssess();return}if(k!=='kind'&&k!=='platform'){render();return}if($('source').textContent.startsWith('手动')&& !$('facts').value&&!changed)template();else flash('类别或平台有变，建议复核技术规格');render()};
 let changed=false;for(const k of ['parts','unknown','spec','risk','advice'])$(k).oninput=()=>changed=true;
 $('add').onclick=()=>{if(val('item').trim()){addTask(val('item'));$('item').value='';render()}};
 async function copy(t){try{await navigator.clipboard.writeText(t);flash('已复制')}catch{prompt('请手动复制',t)}}
@@ -151,15 +279,16 @@ $('copy').onclick=()=>copy(report);$('print').onclick=()=>window.print();
 function save(ext,t){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:ext==='json'?'application/json':'text/plain;charset=utf-8'}));a.download='3D-Workbench-'+grades[grade]+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('txt').onclick=()=>save('txt','\ufeff'+report);$('json').onclick=()=>save('json',JSON.stringify(snapshot(),null,2));
 const initial=snapshot();
-$('ask').onclick=()=>{const schema={...initial,asset:val('asset'),kind:val('kind'),quality:val('quality'),platform:val('platform'),shot:val('shot'),genre:val('genre'),view:val('view'),facts:'可见事实',parts:'模块拆解与推测',unknown:'未知信息',spec:'技术规格',risk:'风险与缓解',advice:'模型与思考级别',notes:'管理摘要',daily:val('daily'),reserve:val('reserve'),extra:val('extra')};copy('请按所选平台、景别、游戏类型、摄像机视角联合评估可见面、纹素分配、LOD、制作工时与实机验收，原样保留这些选项。请依据项目 V3.0 指令分析我随附的参考图，先给出 A–H 完整评估，再在最后一个 JSON 代码块中输出下列结构。字段名不变，文本用字符串。模板中的分数和工时只是示例，按图重新评定。grade 选 D/C/B/A/S/SS，model 已含在 base 中。scores 依次为'+names.join('、')+'，各 1–5 分，越高越难。stages 保留十项，weight 用各阶段预计小时数作相对权重；checks 为验收项，done 均为 false。未知项注明待确认，不虚构测试数据。\n'+JSON.stringify(schema))};
+$('ask').onclick=()=>{const schema={...initial,...Object.fromEntries([...sportsFields,...rateKeys].map(k=>[k,val(k)])),asset:val('asset'),kind:val('kind'),quality:val('quality'),platform:val('platform'),shot:val('shot'),genre:val('genre'),view:val('view'),facts:'可见事实',parts:'模块拆解与推测',unknown:'未知信息',spec:'技术规格',risk:'风险与缓解',advice:'模型与思考级别',notes:'管理摘要',daily:val('daily'),reserve:val('reserve'),extra:val('extra')};copy((profile(snapshot())?'专项为 '+profile(snapshot())[0]+'，保留专项字段。':'')+'基础为 PC 中景第三人称单件工时，平台和视角由网页另行折算。请按所选平台、景别、游戏类型、摄像机视角联合评估可见面、纹素分配、LOD、制作工时与实机验收，原样保留这些选项。请依据项目 V3.0 指令分析我随附的参考图，先给出 A–H 完整评估，再在最后一个 JSON 代码块中输出下列结构。字段名不变，文本用字符串。模板中的分数和工时只是示例，按图重新评定。grade 选 D/C/B/A/S/SS，model 已含在 base 中。scores 依次为'+names.join('、')+'，各 1–5 分，越高越难。stages 保留十项，weight 用各阶段预计小时数作相对权重；checks 为验收项，done 均为 false。未知项注明待确认，不虚构测试数据。\n'+JSON.stringify(schema))};
 function loadData(x,source){
- x={shot:'中景',genre:'通用',view:'第三人称',sceneDone:[],...x};
+ x={...Object.fromEntries([...sportsFields,...rateKeys].map(k=>[k,initial[k]])),shot:'中景',genre:'通用',view:'第三人称',sceneDone:[],...x};
  if(!Array.isArray(x.sceneDone)||dims.some(k=>!Object.hasOwn(rules[k],x[k])))throw Error();
- if(!x||!grades.includes(x.grade)||!Array.isArray(x.scores)||x.scores.length!==8||!x.scores.every(n=>Number.isInteger(n)&&n>=1&&n<=5)||!Array.isArray(x.stages)||x.stages.length!==10||!x.stages.every(s=>typeof s.name==='string'&&Number.isFinite(s.weight)&&s.weight>=0)||!x.stages.some(s=>s.weight>0)||!Array.isArray(x.checks)||!x.checks.length||!x.checks.every(c=>typeof c.text==='string'&&typeof c.done==='boolean'))throw Error();
- for(const k of fields){if(!['number','string'].includes(typeof x[k]))throw Error();const c=$(k).cloneNode(true);c.value=x[k];if(!c.validity.valid||c.value===''&&String(x[k])!=='')throw Error()}
+ if(!sports[x.genre])x.unit='0';if(!x||!grades.includes(x.grade)||!Array.isArray(x.scores)||x.scores.length!==8||!x.scores.every(n=>Number.isInteger(n)&&n>=1&&n<=5)||!Array.isArray(x.stages)||x.stages.length!==10||!x.stages.every(s=>typeof s.name==='string'&&Number.isFinite(s.weight)&&s.weight>=0)||!x.stages.some(s=>s.weight>0)||!Array.isArray(x.checks)||!x.checks.length||!x.checks.every(c=>typeof c.text==='string'&&typeof c.done==='boolean'))throw Error();
+ if(sports[x.genre]&&!profile(x))throw Error();
+ for(const k of fields){if(k==='unit')continue;if(!['number','string'].includes(typeof x[k]))throw Error();const c=$(k).cloneNode(true);c.disabled=false;c.value=x[k];if(!c.validity.valid||c.value===''&&String(x[k])!=='')throw Error()}
  if(+x.model>+x.base||x.rework!==''&&(x.actual===''||+x.rework>+x.actual))throw Error();
  if(!confirm('替换当前评估数据和验收记录？本地参考图保持不变。'))return;
- autoImage=false;$('instant').hidden=true;fields.forEach(k=>$(k).value=x[k]);grade=grades.indexOf(x.grade);manual=true;arr(i=>$('s'+i).value=x.scores[i]);x.stages.forEach((s,i)=>{$('n'+i).value=s.name;$('w'+i).value=s.weight});$('tasks').replaceChildren();x.checks.forEach(c=>addTask(c.text,c.done));put('source',source);refreshContext(x.sceneDone);render();$('importPanel').open=false;$('A').scrollIntoView();flash('评估已更新')
+ lastSport=!!profile(x);sportUI(x);autoImage=false;$('instant').hidden=true;fields.forEach(k=>$(k).value=x[k]);grade=grades.indexOf(x.grade);manual=true;arr(i=>$('s'+i).value=x.scores[i]);x.stages.forEach((s,i)=>{$('n'+i).value=s.name;$('w'+i).value=s.weight});$('tasks').replaceChildren();x.checks.forEach(c=>addTask(c.text,c.done));put('source',source);refreshContext(x.sceneDone);render();$('importPanel').open=false;$('A').scrollIntoView();flash('评估已更新')
 }
 $('demo').onclick=()=>loadData({...initial,asset:'海派单层建筑 · 示例',facts:'历史案例示范，未对本次图片进行识别。',notes:'案例基准为 B 级，纯建模 6 h、完整资产 12 h。评分和阶段分配为演示值。'},'建筑案例 · 演示');
 $('openImport').onclick=()=>{$('importPanel').open=true;$('payload').focus()};
@@ -204,11 +333,11 @@ function estimate(list,x){
  const level=(v,limits)=>1+limits.filter(m=>v>=m).length;
  const detail=level(density,[.05,.12,.23,.38]),surface=level(color,[4,9,16,26]);
  const close=x.shot==='近景'||x.shot==='跨景别',far=x.shot==='远景',full=x.view==='自由旋转 / 检视',top=['俯视 / 顶视','等距 / 斜俯视'].includes(x.view),dense=['策略 / SLG','MOBA','模拟经营'].includes(x.genre);
- const organic=['角色','自然植被'].includes(x.kind),curved=axis<.38&&detail>=2;
- const perf=1+(x.platform==='移动端'?2:1)+Number(dense||x.genre==='开放世界 / RPG')+Number(x.view==='VR / XR'||x.shot==='跨景别');
- const uncertain=2+Number(list.length===1)+Number(contrast<25||list.some(m=>Math.min(m.W,m.H)<360))+Number(full&&list.length===1);
- const bias=Number(close)-Number(far);
- const scores=[detail+bias,1+Number(curved)+Number(organic)+Number(close&&detail>=3)+Number(x.kind==='角色'),detail+Number(mean('coverage')>.85&&detail>=3)-Number(far),1+Number(detail>=3)+Number(x.kind==='角色')*2+Number(full||close),Math.round((surface+detail)/2)+Number(full)-Number(far),surface+bias,perf,uncertain].map(v=>Math.min(5,Math.max(1,v)));
+ const organic=['角色','自然植被','生物 / 鱼类'].includes(x.kind),curved=axis<.38&&detail>=2;
+ const perf=2+Number(dense||x.genre==='开放世界 / RPG');
+ const uncertain=2+Number(list.length===1)+Number(contrast<25||list.some(m=>Math.min(m.W,m.H)<360));
+ const bias=0;
+ const scores=[detail+bias,1+Number(curved)+Number(organic)+Number(detail>=4)+Number(x.kind==='角色'),detail+Number(mean('coverage')>.85&&detail>=3),1+Number(detail>=3)+Number(['角色','生物 / 鱼类'].includes(x.kind))*2,Math.round((surface+detail)/2),surface+bias,perf,uncertain].map(v=>Math.min(5,Math.max(1,v)));
  const evidence=list.map((s,i)=>'图 '+(i+1)+' · '+s.W+'×'+s.H+' px，边缘占比 '+(100*s.edge).toFixed(1)+'%，主要色区 '+s.bands+' 组').join('\n');
  const advice=(detail>=4?'高频细节密集，先拆主体和重复件，区分几何与材质细节。':detail<=2?'画面细节较少，先核对主体轮廓和尺寸，确认是否缺少特写。':'按中等细节量预估，优先确定主体比例与次级轮廓。')+(axis>.62?' 水平与竖直边缘较多，可检查重复模块。':curved?' 斜向边缘较多，复核曲面与轮廓。':'')+(top?' 优先审查顶面和俯视轮廓。':'');
  const risk=(contrast<25?'画面对比度偏低，细节可能被低估。':'')+(color>=16?'颜色变化丰富，先区分光照与独立材质。':'')+(list.length===1?'单张图不能验证遮挡面。':'多张图片按同一资产取平均，请核对是否包含不同视角。')+' 背景、文字和纹理可能影响评分。';
@@ -218,6 +347,9 @@ function localAssess(){
  if(!samples.size)return;
  const x=snapshot(),r=estimate([...samples.values()],x);
  autoImage=true;manual=false;changed=false;
+ if(profile(x)){
+ sportTemplate();const poor=[...samples.values()].some(m=>m.contrast<25||Math.min(m.W,m.H)<360);const detailNote=poor?'图像偏小或对比度低，建议补交清晰侧视图。':samples.size<2?'单图无法验证背面、遮挡或活动结构。':'多图需核实比例与交付状态是否相同。';$('unknown').value=detailNote+' '+$('unknown').value;$('facts').value=r.evidence+'\n按所选专项估算，边缘与色彩仅供参考，未识别真实结构。';
+ put('source','专项图片初评 · 待复核');put('evidence',detailNote+profile(x)[7]+' '+r.risk+' 草纹、水纹和网格不直接增加制作量。');$('instant').hidden=false;render();syncResult();return}
  template();$('facts').value=r.evidence+'\n本地画面统计，类别按所选「'+x.kind+'」估算。色区数不等于材质数。';
  $('parts').value=r.advice+'\n'+$('parts').value;
  $('risk').value=r.risk+'\n'+$('risk').value;
@@ -231,7 +363,7 @@ function localAssess(){
 function syncResult(){
  if(!samples.size||$('instant').hidden)return;
  put('quick',valid?grades[grade]+' 级　'+$('total').textContent+'　/　'+$('plan').textContent:'请检查工时输入');
- put('range','完整资产参考 '+ranges[grade]+' h · 当前选项为 '+val('kind')+' / '+val('shot')+' / '+val('view'));
+ put('range',(profile(snapshot())?.[0]||'完整资产参考 '+ranges[grade]+' h · '+val('kind'))+' / '+val('shot')+' / '+val('view'));
 }
 function updateCount(){put('count',samples.size?samples.size+' 张 · 同一资产多视图':'');$('recalc').hidden=!samples.size}
 async function ingest(files){
