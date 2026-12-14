@@ -1,24 +1,266 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>高模到工具贴图 · Prop HP to MeshMaps 1.1.1</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MeshMaps • 道具烘焙工作台</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101315;color:#f2f5ef;font:15px/1.7 system-ui,sans-serif}main{width:min(94%,960px);margin:auto;padding:0 12px 50px}header,nav,.line{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}header{padding:22px 0;border-bottom:1px solid #35403d}a{color:#bfeb84;text-decoration:none}a:hover{text-decoration:underline}b,small{color:#bbef75}small{font:700 13px monospace;letter-spacing:1px}.hero{padding:52px 0 35px}h1{font-size:clamp(31px,6vw,57px);margin:8px 0;line-height:1.3;letter-spacing:-.04em}p{color:#bbc5c7;margin:8px 0 18px}h2{font-size:18px;margin:0}button,.download{display:inline-flex;background:#c2f681;color:#0c1715;border:0;border-radius:9px;padding:12px 21px;font-weight:700;cursor:pointer;font-family:inherit}button{background:#2c3937;color:#cdf5a1;padding:9px 13px}button:hover{background:#394a48}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}section{padding:22px;background:#191f21;border:1px solid #35403d;border-radius:15px}code{overflow-wrap:anywhere;font-size:13px}details{margin:16px 0;color:#adb6bd;font-size:13px}summary{cursor:pointer}.cmd{background:#101315;padding:15px;border-radius:8px;font-size:14px;user-select:all;overflow-wrap:anywhere}footer{margin-top:26px}strong{color:#f5f9ff}nav{font-size:14px}header b{letter-spacing:1px}section b{margin-right:8px}a:focus-visible,button:focus-visible{outline:2px solid white}@media(max-width:600px){.hero{padding:30px 0 16px}section{padding:16px}.download{display:flex;justify-content:center}}
-</style></head><body><main>
-<header><b>◈　3D ART WORKBENCH</b><nav><a href="../">资产评估</a><a href="../pbr/">PBR 反射</a><a href="https://github.com/yuhua-flash001/3d-art-workbench/tree/main/meshmaps">GitHub ↗</a></nav></header>
-<div class="hero"><small>BLENDER　/　AGENT SKILL　·　V1.1.1</small>
-<h1>游戏道具 · 高模到工具贴图</h1>
-<p>为静态游戏道具规划低模、拆分 UV、烘焙工具贴图并生成验收报告。<br>支持 FBX、OBJ、GLB / glTF，优先使用 FBX。</p>
-<a class="download" href="./Prop-HP-to-MeshMaps_v1.1.1_Agent.zip" download>↓　下载 Agent 安装包　·　83.3 KiB</a>
-<details><summary>原版 ZIP　/　SHA-256 校验值</summary><code>Prop-HP-to-MeshMaps_v1.1.1_Agent.zip<br>7a90ea1a298e9d9b73cae03fda510f6251ebf456f93f71ef690c763fdcbc622e</code></details>
-<p><strong>运行环境</strong>　Python 3.11+、本机 Blender、能读取文件并运行程序的 Agent。此页仅提供下载和说明，模型在本机处理。</p></div>
-<div class="grid">
-<section><div class="line"><h2><b>01</b>安装与自检</h2><button data-copy="install">复制指令</button></div>
-<p>将下载的 ZIP 交给本机 Agent，连同下面的指令一起发送。</p>
-<div class="cmd" id="install">请解压，按 README.md 安装到你的技能目录并完成自检；遇到缺少的软件先告诉我，不要替我安装其他软件或覆盖已有技能。</div>
-<p>确认自检结果为 PASS，重新加载宿主或新开会话，检查技能是否可用。</p></section>
-<section><div class="line"><h2><b>02</b>开始制作</h2><button data-copy="use">复制指令</button></div>
-<p>准备高模、原画和目标引擎说明，在技能可用的会话中发送。</p>
-<div class="cmd" id="use">请用 prop-hp-to-meshmaps 分析这件道具，先建议三角面预算和可共用 UV 的部位，我确认后再做低模、UV、工具贴图和验收报告，不画成品材质。</div>
-<p>复杂结构需人工复核拓扑、接缝、轮廓和烘焙结果。</p></section></div>
-<footer><h2>基础输出</h2><p>切线空间法线、世界空间法线、位置、近似曲率、局部 AO，以及单独用于检查投射的命中图。工具包不包含商业软件或成品材质绘制。</p></footer></main>
-<script>document.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='已复制';setTimeout(()=>b.textContent='复制指令',2000)}catch{prompt('请手动复制',t)}})</script></body></html>
+*{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:0 4vw 60px;color:#eef2f5;background:#101214;font:14px/1.65 system-ui,sans-serif;--lime:#c1fa77;--line:#34383d}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid var(--line);font:600 13px monospace;letter-spacing:1px}a{color:var(--lime);text-decoration:none}h1{font-size:clamp(32px,5vw,60px);line-height:1;margin:32px 0 14px;letter-spacing:-2px}small,p,label{color:#b5bdc5}b,em{color:var(--lime);font-style:normal}main{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;margin-top:24px}section,aside,details{background:#1a1d20;border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}h2{font-size:17px;margin:0 0 12px}input,select,button,.btn{font:inherit;color:#eef2f5;background:#252a2f;border:1px solid #40464c;padding:9px 12px;border-radius:9px;cursor:pointer;max-width:100%}button:hover,.btn:hover,.on{border-color:var(--lime);color:var(--lime)}button:disabled{opacity:.42;cursor:default}input,select{width:100%;margin-top:4px;background:#101214}.drop{display:block;border:1px dashed #819965;background:#222b23;color:var(--lime);text-align:center;padding:20px 6px;border-radius:12px;cursor:pointer}.drop:hover{background:#324135}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}hr{border:0;border-top:1px solid var(--line);margin:20px 0}#go,#save{background:var(--lime);color:#15200a;font-weight:700;width:100%;padding:13px}#view{width:100%;height:clamp(285px,36vw,470px);display:block;border-radius:12px;background:radial-gradient(ellipse,#30383d,#101214);touch-action:none;cursor:grab;margin:12px 0}#maps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}#maps img{width:100%;display:block;border-radius:7px;margin-bottom:5px}#maps a{font-size:13px;color:#dae1e7}#maps a:hover{color:var(--lime)}#stats,#status,#report{overflow-wrap:anywhere;white-space:pre-line}progress{width:100%;accent-color:var(--lime)}details{margin-top:16px}summary{cursor:pointer}#ref{width:100%;max-height:210px;object-fit:contain}#status{color:var(--lime)}@media(max-width:800px){main{grid-template-columns:1fr}section,aside{padding:14px}#maps{grid-template-columns:repeat(2,1fr)}header{font-size:11px}}
+</style>
+<header><a href="../">◈ 3D ART WORKBENCH</a><a href="./Prop-HP-to-MeshMaps_v1.1.1_Agent.zip">原版 Agent 1.1.1 ↓</a></header>
+<h1>MeshMaps <em>Studio</em></h1>
+<div class="bar"><span>游戏道具 · 高模转低模与工具贴图</span><small>● 浏览器本地计算　模型不上传</small></div>
+<main><aside><h2><b>01</b>　导入静态高模</h2>
+<label class="drop" id="drop">＋ 选择或拖入模型<br><small>OBJ / FBX / GLB / 内嵌 glTF</small><input type="file" id="file" hidden accept=".obj,.fbx,.glb,.gltf"></label>
+<p id="stats"></p><button id="demo">试用示例 · 环形把手</button>
+<p><label>原画对照（选填，仅供目视核对）<input type="file" id="art" accept="image/*"></label></p><img hidden id="ref" alt="原画">
+<hr><h2><b>02</b>　确认制作预算</h2>
+<div class="grid"><label>三角面上限<input type="number" id="cap" min="4" max="50000" value="3200"></label>
+<label>贴图尺寸<select id="size"><option>256</option><option selected>512</option><option>1024</option><option>2048</option></select></label>
+<label>法线方向<select id="mode"><option value="GL">OpenGL +Y</option><option value="DX">DirectX −Y</option></select></label>
+<label>双向射程 %<input id="ray" type="number" min=".01" max="25" step=".1" value="2"></label></div>
+<p id="suggest"></p><small>射程按最长边计算。全独占 UV，无镜像共用。建议先用 512 试烘，复杂模型请用电脑。</small>
+<p><button disabled id="go">确认预算并烘焙 →</button></p><progress id="progress" max="100" value="0"></progress><div id="status" role="status">等待导入</div></aside>
+<section><div class="bar"><h2 style="margin:0"><b>03</b>　模型检查</h2><div id="tabs"><button class="on">高模</button> <button disabled>低模</button> <button disabled>UV</button></div></div>
+<canvas id="view"></canvas><div class="bar"><small>拖动旋转 · 滚轮缩放 · 双击复位</small><button id="wire">线框</button></div>
+<hr><h2><b>04</b>　烘焙与验收</h2><div id="report">完成后可下载带 UV 的 OBJ、6 张 PNG 和 JSON 检查报告。</div><div id="maps"></div><button hidden id="save">下载全部文件 · ZIP ↓</button></section></main>
+<details open><summary>网页版的处理范围</summary><p>适合静态三角网格。使用体素聚类减面、主轴投影分岛、逐像素高模射线检测。曲率根据相邻面估算，局部 AO 为少量采样预览。法线使用面切线，图像为 8 位，无扩边。合并处理部件可能串烘。细薄件、孔洞、复杂轮廓、接缝与 UV 重叠需人工复查，未经生产验收。需要 Blender 原流程、FBX 输出或精修时请下载原版。</p><p>仅加载模型几何，不读取外链资源。FBX / glTF 解析依赖在线 Three.js 模块，建议使用无压缩、已应用变换的文件。OBJ 按 Z 向上读取。限制 64 MiB、30 万三角面。</p></details>
+<script type="text/plain" id="engine">
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{let l=Math.hypot(...a)||1;return a.map(x=>x/l)},move=(a,b,t)=>[a[0]+b[0]*t,a[1]+b[1]*t,a[2]+b[2]*t],abs=Math.abs
+function bounds(P){let lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x);for(let p of P)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],p[i]);hi[i]=Math.max(hi[i],p[i])}return {lo,hi}}
+function simplify(n){
+ let grid=new Map,P=[],sum=[],ids=V.map(v=>{
+ let k=v.map(x=>Math.round(x*n)).join()
+ if(!grid.has(k)){grid.set(k,P.length);P.push([0,0,0]);sum.push(0)}
+ let i=grid.get(k);sum[i]++;for(let j=0;j<3;j++)P[i][j]+=v[j];return i})
+ P.forEach((p,i)=>p.forEach((v,j)=>p[j]=v/sum[i]))
+ let F=[],seen=new Set
+ for(let f of H){let [a,b,c]=f.map(i=>ids[i]);if(a===b||a===c||b===c)continue
+ let k=[a,b,c].sort((x,y)=>x-y).join();if(seen.has(k))continue
+ seen.add(k);if(Math.hypot(...cross(sub(P[b],P[a]),sub(P[c],P[a])))>1e-12)F.push([a,b,c])}
+ return {P,F}
+}
+function atlas(P,F,S){
+ let edges=new Map,groups=[],faces=F.map((f,i)=>{
+ let [a,b,c]=f.map(j=>P[j]),N=unit(cross(sub(b,a),sub(c,a))),axis=N.map(abs).indexOf(Math.max(...N.map(abs))),u=(axis+1)%3,v=(axis+2)%3
+ if(N[axis]<0)[u,v]=[v,u]
+ let adj=[]
+ f.forEach((x,j)=>{let y=f[(j+1)%3],k=Math.min(x,y)+','+Math.max(x,y)+','+u+v
+ if(edges.has(k)){let [h,A]=edges.get(k);A.push(i);adj.push(h)}else edges.set(k,[i,adj])})
+ return {adj,N,a,b,c,uv:f.map(j=>[P[j][u],P[j][v],0])}})
+ for(let face of faces){if(face.g)continue
+ let g={pts:[]},q=[face];face.g=g
+ while(q.length){let t=q.pop();g.pts.push(...t.uv);for(let j of t.adj)if(!faces[j].g){faces[j].g=g;q.push(faces[j])}}
+ let {lo,hi}=bounds(g.pts);Object.assign(g,{lo,w:hi[0]-lo[0],h:hi[1]-lo[1]});groups.push(g)}
+ groups.sort((a,b)=>b.h-a.h)
+ function pack(r,write){let x=0,y=0,h=0
+ for(let g of groups){let w=Math.ceil(g.w*r)+2,d=Math.ceil(g.h*r)+2;if(w>S)return false
+ if(x+w>S){x=0;y+=h;h=0}if(y+d>S)return false
+ if(write)for(let p of g.pts){p[0]=x+1+(p[0]-g.lo[0])*r;p[1]=y+1+(p[1]-g.lo[1])*r}
+ x+=w;h=Math.max(h,d)}return true}
+ let l=0,r=S*4;for(let i=0;i<20;i++){let m=(l+r)/2;if(pack(m))l=m;else r=m}
+ if(!l)throw Error('UV 岛过多，请增大贴图或降低面数')
+ pack(l,true);return [faces,groups.length]
+}
+function tree(T){
+ let lo=[2,2,2],hi=[-2,-2,-2]
+ for(let t of T)for(let j=0;j<3;j++){lo[j]=Math.min(lo[j],t.a[j],t.b[j],t.c[j]);hi[j]=Math.max(hi[j],t.a[j],t.b[j],t.c[j])}
+ if(T.length<=10)return {lo,hi,T}
+ let D=sub(hi,lo),j=D.indexOf(Math.max(...D));T.sort((a,b)=>a.center[j]-b.center[j]);let m=T.length>>1
+ return {lo,hi,left:tree(T.slice(0,m)),right:tree(T.slice(m))}
+}
+function cast(o,d,max,min=0){
+ let best=max,hit=null
+ function visit(n){
+ let start=min,end=best
+ for(let j=0;j<3;j++){if(abs(d[j])<1e-12){if(o[j]<n.lo[j]-1e-9||o[j]>n.hi[j]+1e-9)return;continue}
+ let a=(n.lo[j]-o[j])/d[j],b=(n.hi[j]-o[j])/d[j];start=Math.max(start,Math.min(a,b));end=Math.min(end,Math.max(a,b));if(start>end+1e-9)return}
+ if(!n.T){visit(n.left);visit(n.right);return}
+ for(let t of n.T){let p=cross(d,t.e),det=dot(t.b1,p);if(abs(det)<1e-14)continue
+ let s=sub(o,t.a),u=dot(s,p)/det;if(u< -1e-7||u>1.0000001)continue
+ let q=cross(s,t.b1),v=dot(d,q)/det;if(v< -1e-7||u+v>1.0000001)continue
+ let z=dot(t.e,q)/det;if(z>=min&&z<best){best=z;hit=t}}
+ }
+ visit(root);return hit&&[hit,best]
+}
+let root,V,H
+onmessage=({data:{P:input,F:src,cap,S,mode,ray}})=>{
+ try{
+ let {lo,hi}=bounds(input),scale=Math.max(...sub(hi,lo));V=input.map(p=>sub(p,lo).map(x=>x/scale));H=src
+ postMessage({progress:5,msg:'生成候选低模…'})
+ let best={P:V,F:H.length<=cap?H:[]}
+ if(!best.F.length){let l=0,r=Math.ceil(Math.sqrt(cap)*3)
+ for(let i=0;i<13&&r-l>1;i++){let n=(l+r)>>1,t=simplify(n);if(t.F.length<=cap){l=n;if(t.F.length>best.F.length)best=t}else r=n}}
+ let {P,F}=best;if(F.length<Math.min(4,H.length))throw Error('预算太低，无法保留结构，请增加三角面数')
+ let [faces,islands]=atlas(P,F,S)
+ postMessage({progress:17,msg:'构建高模空间索引…'})
+ let avg=V.map(()=>[0,0,0])
+ let T=H.map(f=>{let [a,b,c]=f.map(j=>V[j]),b1=sub(b,a),e=sub(c,a),N=unit(cross(b1,e))
+ for(let j of f)avg[j]=move(avg[j],N,1)
+ return {a,b,c,b1,e,N,f,center:a.map((x,i)=>(x+b[i]+c[i])/3)}})
+ avg=avg.map(unit)
+ for(let t of T){let k=0;for(let i of t.f)k+=dot(sub(V[i],t.center),avg[i])/Math.max(1e-10,Math.hypot(...sub(V[i],t.center)));t.curve=.5+k/6}
+ root=tree(T)
+ let maps=Array.from({length:6},()=>new Uint8ClampedArray(S*S*4)),used=new Uint8Array(S*S),covered=0,hits=0,overlap=0,empty=0,flipped=0
+ function set(i,j,x,y=x,z=x){let a=maps[i];a[4*j]=255*x;a[4*j+1]=255*y;a[4*j+2]=255*z;a[4*j+3]=255}
+ for(let j=0;j<S*S;j++){set(0,j,.5,.5,1);for(let i=1;i<6;i++)set(i,j,0)}
+ let last=0
+ faces.forEach(({a,b,c,N,uv},i)=>{
+ if(Date.now()-last>180){postMessage({progress:25+70*i/F.length,msg:'投射高模 · '+i+' / '+F.length});last=Date.now()}
+ let [A,B,C]=uv,U=sub(B,A),W=sub(C,A),det=U[0]*W[1]-U[1]*W[0],E=sub(b,a),G=sub(c,a)
+ let X=unit(move(E.map(x=>x*W[1]),G,-U[1])),Y=cross(N,X),D=N.map(x=>-x),count=0
+ let {lo:L,hi:R}=bounds(uv)
+ for(let y=Math.floor(L[1]);y<R[1];y++)for(let x=Math.floor(L[0]);x<R[0];x++){
+ let dx=x+.5-A[0],dy=y+.5-A[1],u=(dx*W[1]-dy*W[0])/det,v=(dy*U[0]-dx*U[1])/det
+ if(u<0||v<0||u+v>1)continue
+ count++;let j=(S-y-1)*S+x;if(used[j]){if(Math.min(u,v,1-u-v)>1e-6)overlap++;continue}
+ used[j]=1;covered++
+ let o=move(move(move(a,E,u),G,v),N,ray),h=cast(o,D,2*ray+1e-8)
+ if(!h)continue
+ hits++;let [t,z]=h,n=t.N,p=move(o,D,z);if(dot(n,N)<0)flipped++
+ set(0,j,.5+.5*dot(n,X),.5+(mode==='DX'?-.5:.5)*dot(n,Y),.5+.5*dot(n,N))
+ set(1,j,...n.map(x=>.5+.5*x));set(2,j,...p);set(3,j,t.curve)
+ let ao=1,start=move(p,n,.00001),ax=unit(cross(n,abs(n[2])<.9?[0,0,1]:[1,0,0])),ay=cross(n,ax)
+ for(let dir of [ax,ay])for(let s of [-1,1])if(cast(start,unit(move(n,dir,s*1.35)),.06,.000001))ao-=.25
+ set(4,j,ao);set(5,j,1)}
+ if(!count)empty++})
+ if(!hits)throw Error('没有命中高模，请增大射程或贴图尺寸')
+ let uv=faces.flatMap(t=>t.uv.map(([x,y])=>[x/S,y/S]))
+ let out=P.map(p=>p.map((x,i)=>lo[i]+scale*x))
+ let obj=out.map(p=>'v '+p.join(' ')).concat(uv.map(p=>'vt '+p.join(' ')),['s off'],F.map((f,i)=>'f '+f.map((v,j)=>(v+1)+'/'+(3*i+j+1)).join(' '))).join('\n')
+ postMessage({maps,obj,P:out,F,uv,report:{high:H.length,low:F.length,cap,S,mode,ray,islands,covered,hits,overlap,empty,flipped,lo,hi,status:'Candidate only. Check seams, silhouette and projection manually.'}})
+ }catch(e){postMessage({error:e.message})}
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),view=$('view'),ctx=view.getContext('2d'),tabs=[...$('tabs').children],url=b=>URL.createObjectURL(b)
+let high,low,worker,tab=0,wire=false,az=.5,el=.55,zoom=1,token=0,files={},job=0
+function draw(){
+ let w=view.width=view.clientWidth*1.5,h=view.height=view.clientHeight*1.5
+ if(!high)return
+ let r=Math.min(w,h)*.82
+ if(tab===2){ctx.strokeStyle='#b5ee75';ctx.lineWidth=.7;ctx.beginPath();low.uv.forEach(([u,v],i)=>{ctx[i%3?'lineTo':'moveTo'](w/2+(u-.5)*r,h/2+(.5-v)*r);if(i%3===2)ctx.closePath()});ctx.stroke();return}
+ let {P,F}=tab?low:high,c=Math.cos(az),s=Math.sin(az),a=Math.cos(el),b=Math.sin(el)
+ let pts=P.map(p=>{let [x,y,z]=p.map((v,i)=>(v-high.center[i])*r*zoom/high.span),d=s*x+c*y;return [w/2+x*c-y*s,h/2-z*a+d*b,d*a+z*b]})
+ let list=[],stride=Math.ceil(F.length/60000)
+ for(let i=0;i<F.length;i+=stride){let [A,B,C]=F[i].map(j=>pts[j]);list.push([A,B,C,A[2]+B[2]+C[2]])}
+ list.sort((a,b)=>b[3]-a[3]);ctx.lineWidth=.65
+ for(let [A,B,C] of list){
+ let [x,y,z]=B.map((v,i)=>v-A[i]),[u,v,t]=C.map((v,i)=>v-A[i]),nx=y*t-z*v,ny=z*u-x*t,nz=x*v-y*u
+ let k=85+140*Math.abs((nx*.4+ny*.6+nz*.65)/(Math.hypot(nx,ny,nz)||1))
+ ctx.fillStyle='rgb('+k*.84+','+k+','+k*.97+')';ctx.strokeStyle=wire?'#14212a':ctx.fillStyle
+ ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.lineTo(...C);ctx.closePath();ctx.fill();ctx.stroke()}
+}
+let drag
+view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+view.onpointermove=e=>{if(drag){az+=(e.clientX-drag[0])*.01;el+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY];draw()}}
+view.onlostpointercapture=()=>drag=null
+view.onwheel=e=>{e.preventDefault();zoom=Math.max(.1,Math.min(8,zoom*Math.exp(-.001*e.deltaY)));draw()}
+view.ondblclick=()=>{zoom=1;az=.5;el=.55;draw()}
+$('wire').onclick=()=>{$('wire').classList.toggle('on',wire=!wire);draw()}
+function select(i){tab=i;tabs.forEach((b,j)=>b.classList.toggle('on',i===j));draw()}
+tabs.forEach((b,i)=>b.onclick=()=>select(i))
+new ResizeObserver(draw).observe(view)
+function status(msg,p=0){$('status').textContent=msg;$('progress').value=p}
+function clearResult(){
+ job++;worker?.terminate();worker=null;low=null;files={}
+ for(let a of $('maps').children)URL.revokeObjectURL(a.href)
+ $('maps').replaceChildren();$('report').textContent='待生成 · 低模 OBJ / 6 张 PNG / JSON 报告';$('save').hidden=true
+ tabs[1].disabled=tabs[2].disabled=true;$('go').textContent='确认预算并烘焙 →';$('go').disabled=!high;select(0)
+}
+function load(P,F,name){
+ let lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x)
+ if(P.length>900000||F.length>300000)throw Error('超过网页版容量，请分件处理')
+ for(let v of P)for(let i=0;i<3;i++){if(!Number.isFinite(v[i]))throw Error('顶点数据异常');lo[i]=Math.min(lo[i],v[i]);hi[i]=Math.max(hi[i],v[i])}
+ let dims=hi.map((v,i)=>v-lo[i]),span=Math.max(...dims)
+ if(!span||!F.length||F.some(f=>f.some(i=>!P[i])))throw Error('未找到有效网格，请检查文件')
+ high={P,F,name,span,center:lo.map((v,i)=>v+dims[i]/2)}
+ let n=F.length,cap=Math.min(n,Math.max(500,Math.round(n*.22/100)*100),15000)
+ $('cap').value=Math.max(4,cap)
+ $('stats').textContent=name+'\n'+n.toLocaleString()+' 三角面 · '+P.length.toLocaleString()+' 顶点\n'+dims.map(v=>+v.toPrecision(4)).join(' × ')+' 模型单位'+(n>60000?'\n高模视图为抽样显示，烘焙使用全量网格。':'')
+ $('suggest').textContent='建议起点 '+cap+' 面 · 按源面数估算，近景可上调。重复件仅在细节一致时考虑共用。'
+ clearResult();view.ondblclick();status('已载入，请核对模型和面数')
+}
+$('demo').onclick=()=>{
+ token++;let P=[],F=[],n=112,m=40
+ for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+ let a=i*2*Math.PI/n,b=j*2*Math.PI/m,t=.26+.018*Math.cos(a*16),r=1+t*Math.cos(b)
+ P.push([r*Math.cos(a),r*Math.sin(a),t*Math.sin(b)])
+ let x=i*m+j,y=((i+1)%n)*m+j,d=(j+1)%m-j;F.push([x,y,y+d],[x,y+d,x+d])}
+ load(P,F,'示例 · 环形把手')
+}
+async function parse(file){
+ let ext=file.name.split('.').pop().toLowerCase(),P=[],F=[]
+ if(file.size>64*1024**2)throw Error('文件超过 64 MiB')
+ if(ext==='obj'){
+ for(let line of (await file.text()).split(/\r?\n/)){
+ let [k,...v]=line.split('#')[0].trim().split(/\s+/)
+ if(k==='v')P.push(v.slice(0,3).map(Number))
+ if(k==='f'){let q=v.map(s=>{let i=Number(s.split('/')[0]);return i<0?P.length+i:i-1});for(let i=2;i<q.length;i++)F.push([q[0],q[i-1],q[i]])}
+ if(F.length>300000)throw Error('超过 30 万面，请分件处理')}}
+ else if(['fbx','glb','gltf'].includes(ext)){
+ let THREE=await import('three'),manager=new THREE.LoadingManager()
+ manager.setURLModifier(s=>/^(blob:|data:)/.test(s)?s:'data:,')
+ let data=await file.arrayBuffer(),scene
+ if(ext==='fbx'){let {FBXLoader}=await import('addons/loaders/FBXLoader.js');scene=new FBXLoader(manager).parse(data,'')}
+ else{let {GLTFLoader}=await import('addons/loaders/GLTFLoader.js');scene=(await new GLTFLoader(manager).parseAsync(data,'')).scene}
+ scene.updateMatrixWorld(true);scene.traverseVisible(o=>{
+ if(!o.isMesh)return
+ if(o.isSkinnedMesh||o.isInstancedMesh)throw Error('请先转成静态独立网格')
+ let g=o.geometry,v=g.attributes.position,base=P.length,flip=o.matrixWorld.determinant()<0
+ for(let i=0;i<v.count;i++){let p=new THREE.Vector3().fromBufferAttribute(v,i).applyMatrix4(o.matrixWorld);P.push([p.x,-p.z,p.y])}
+ for(let i=0;i<(g.index?.count??v.count);i+=3){let f=[0,1,2].map(j=>base+(g.index?g.index.getX(i+j):i+j));F.push(flip?f.reverse():f)}
+ if(F.length>300000)throw Error('超过 30 万面')})
+ }else throw Error('格式不支持')
+ return [P,F,file.name]
+}
+async function openModel(f){if(!f)return;let id=++token;high=null;clearResult();$('stats').textContent='';$('suggest').textContent='';status('读取模型中…')
+ try{let args=await parse(f);if(id===token)load(...args)}catch(e){if(id===token)status('读取失败 · '+e.message+'。请尝试导出三角化 OBJ。')}}
+$('file').onchange=e=>{openModel(e.target.files[0]);e.target.value=''}
+$('drop').ondragover=e=>e.preventDefault()
+$('drop').ondrop=e=>{e.preventDefault();openModel(e.dataTransfer.files[0])}
+$('art').onchange=e=>{let f=e.target.files[0];URL.revokeObjectURL($('ref').src);$('ref').hidden=!f;if(f)$('ref').src=url(f)}
+for(let id of ['cap','mode','size','ray'])$(id).oninput=()=>{if(high){clearResult();status('参数已更新，请重新烘焙')}}
+function fail(msg){clearResult();status(msg)}
+$('go').onclick=()=>{
+ if(worker)return fail('已停止')
+ let cap=+$('cap').value,S=+$('size').value,mode=$('mode').value,ray=+$('ray').value/100
+ if(!Number.isInteger(cap)||cap<4||cap>50000||!(ray>=.0001&&ray<=.25))return status('面数需为 4–50000 的整数，射程为 0.01–25%')
+ clearResult();let id=job
+ let src=url(new Blob([$('engine').textContent],{type:'text/javascript'}))
+ worker=new Worker(src);URL.revokeObjectURL(src);$('go').textContent='停止处理';status('准备数据…',1)
+ worker.onerror=e=>fail(e.message||'处理失败，请降低尺寸')
+ worker.onmessage=async({data:d})=>{
+ if(id!==job)return
+ if(d.error)return fail(d.error)
+ if(d.msg)return status(d.msg,d.progress)
+ worker.terminate();$('go').disabled=true;status('编码贴图…',96)
+ try{
+ let a=d.report;a.source=high.name;a.hitPercent=+(100*a.hits/a.covered).toFixed(2)
+ files['low.obj']=new Blob([d.obj]);files['report.json']=new Blob([JSON.stringify(a,null,2)])
+ let canvas=document.createElement('canvas');canvas.width=canvas.height=S
+ for(let i=0;i<6;i++){
+ canvas.getContext('2d').putImageData(new ImageData(d.maps[i],S,S),0,0)
+ let blob=await new Promise(r=>canvas.toBlob(r));if(id!==job)return
+ let name=['NormalTS_'+mode,'WorldNormal_Zup','Position','Curvature_Approx','AO_Local','QA_Hit'][i]+'.png'
+ files[name]=blob
+ let link=document.createElement('a'),im=new Image();link.href=im.src=url(blob);link.download=name;link.append(im,['切线法线','世界法线','位置','近似曲率','局部 AO','命中检查'][i]+' ↓');$('maps').append(link)}
+ low=d;worker=null;tabs[1].disabled=tabs[2].disabled=$('go').disabled=$('save').hidden=false
+ $('go').textContent='重新烘焙 →';select(1)
+ $('report').textContent=a.low+' 三角面 · '+a.islands+' 岛 · UV 覆盖 '+(100*a.covered/S/S).toFixed(1)+'%\n投射命中 '+a.hitPercent+'% · 反向命中 '+a.flipped+' 像素\n疑似重叠 '+a.overlap+' 像素 · 无像素三角面 '+a.empty+' 个\n'+(a.hitPercent<99||a.overlap||a.flipped||a.empty?'需复核 · 尝试调整射程、提高分辨率或拆件。':'请目视检查轮廓、接缝及法线方向。')
+ status('候选结果已生成',100)
+ }catch(e){fail(e.message)}}
+ worker.postMessage({P:high.P,F:high.F,cap,S,mode,ray})
+}
+function bin(...values){let data=new Uint8Array(values.length*2),v=new DataView(data.buffer);values.forEach((x,i)=>v.setUint16(i*2,x,true));return data}
+const pair=n=>[n&65535,n>>>16]
+$('save').onclick=async()=>{
+ let chunks=[],central=[],offset=0,table=Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=(i>>>1)^((i&1)?0xedb88320:0);return i})
+ for(let [name,blob] of Object.entries(files)){
+ let crc=-1;for(let b of new Uint8Array(await blob.arrayBuffer()))crc=table[(crc^b)&255]^(crc>>>8)
+ let meta=[20,0,0,0,33,...pair(~crc),...pair(blob.size),...pair(blob.size),name.length,0]
+ chunks.push(bin(0x4b50,0x0403,...meta),name,blob)
+ central.push(bin(0x4b50,0x0201,20,...meta,0,0,0,0,0,...pair(offset)),name)
+ offset+=30+name.length+blob.size}
+ let dir=new Blob(central),n=central.length/2,a=document.createElement('a')
+ a.href=url(new Blob([...chunks,dir,bin(0x4b50,0x0605,0,0,n,n,...pair(dir.size),...pair(offset),0)],{type:'application/zip'}));a.download='MeshMaps.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('demo').click()
+</script></html>
