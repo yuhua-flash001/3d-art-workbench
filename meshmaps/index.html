@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高模到工具贴图 · Prop HP to MeshMaps 1.1.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101315;color:#f2f5ef;font:15px/1.7 system-ui,sans-serif}main{width:min(94%,960px);margin:auto;padding:0 12px 50px}header,nav,.line{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}header{padding:22px 0;border-bottom:1px solid #35403d}a{color:#bfeb84;text-decoration:none}a:hover{text-decoration:underline}b,small{color:#bbef75}small{font:700 13px monospace;letter-spacing:1px}.hero{padding:52px 0 35px}h1{font-size:clamp(31px,6vw,57px);margin:8px 0;line-height:1.3;letter-spacing:-.04em}p{color:#bbc5c7;margin:8px 0 18px}h2{font-size:18px;margin:0}button,.download{display:inline-flex;background:#c2f681;color:#0c1715;border:0;border-radius:9px;padding:12px 21px;font-weight:700;cursor:pointer;font-family:inherit}button{background:#2c3937;color:#cdf5a1;padding:9px 13px}button:hover{background:#394a48}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}section{padding:22px;background:#191f21;border:1px solid #35403d;border-radius:15px}code{overflow-wrap:anywhere;font-size:13px}details{margin:16px 0;color:#adb6bd;font-size:13px}summary{cursor:pointer}.cmd{background:#101315;padding:15px;border-radius:8px;font-size:14px;user-select:all;overflow-wrap:anywhere}footer{margin-top:26px}strong{color:#f5f9ff}nav{font-size:14px}header b{letter-spacing:1px}section b{margin-right:8px}a:focus-visible,button:focus-visible{outline:2px solid white}@media(max-width:600px){.hero{padding:30px 0 16px}section{padding:16px}.download{display:flex;justify-content:center}}
+</style></head><body><main>
+<header><b>◈　3D ART WORKBENCH</b><nav><a href="../">资产评估</a><a href="../pbr/">PBR 反射</a><a href="https://github.com/yuhua-flash001/3d-art-workbench/tree/main/meshmaps">GitHub ↗</a></nav></header>
+<div class="hero"><small>BLENDER　/　AGENT SKILL　·　V1.1.1</small>
+<h1>游戏道具 · 高模到工具贴图</h1>
+<p>为静态游戏道具规划低模、拆分 UV、烘焙工具贴图并生成验收报告。<br>支持 FBX、OBJ、GLB / glTF，优先使用 FBX。</p>
+<a class="download" href="./Prop-HP-to-MeshMaps_v1.1.1_Agent.zip" download>↓　下载 Agent 安装包　·　83.3 KiB</a>
+<details><summary>原版 ZIP　/　SHA-256 校验值</summary><code>Prop-HP-to-MeshMaps_v1.1.1_Agent.zip<br>7a90ea1a298e9d9b73cae03fda510f6251ebf456f93f71ef690c763fdcbc622e</code></details>
+<p><strong>运行环境</strong>　Python 3.11+、本机 Blender、能读取文件并运行程序的 Agent。此页仅提供下载和说明，模型在本机处理。</p></div>
+<div class="grid">
+<section><div class="line"><h2><b>01</b>安装与自检</h2><button data-copy="install">复制指令</button></div>
+<p>将下载的 ZIP 交给本机 Agent，连同下面的指令一起发送。</p>
+<div class="cmd" id="install">请解压，按 README.md 安装到你的技能目录并完成自检；遇到缺少的软件先告诉我，不要替我安装其他软件或覆盖已有技能。</div>
+<p>确认自检结果为 PASS，重新加载宿主或新开会话，检查技能是否可用。</p></section>
+<section><div class="line"><h2><b>02</b>开始制作</h2><button data-copy="use">复制指令</button></div>
+<p>准备高模、原画和目标引擎说明，在技能可用的会话中发送。</p>
+<div class="cmd" id="use">请用 prop-hp-to-meshmaps 分析这件道具，先建议三角面预算和可共用 UV 的部位，我确认后再做低模、UV、工具贴图和验收报告，不画成品材质。</div>
+<p>复杂结构需人工复核拓扑、接缝、轮廓和烘焙结果。</p></section></div>
+<footer><h2>基础输出</h2><p>切线空间法线、世界空间法线、位置、近似曲率、局部 AO，以及单独用于检查投射的命中图。工具包不包含商业软件或成品材质绘制。</p></footer></main>
+<script>document.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='已复制';setTimeout(()=>b.textContent='复制指令',2000)}catch{prompt('请手动复制',t)}})</script></body></html>
