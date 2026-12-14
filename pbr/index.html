@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PBR材质反射工作台 V1.3</title>
+<style>
+:root{color-scheme:dark;--bg:#121214;--panel:#19191f;--line:#343440;--gold:#f4d03f;--muted:#a5a5b7;--green:#84dfc0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e7e7ef;font:13px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#09090c;border-bottom:1px solid var(--line);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:22px;color:var(--gold);margin:0}h2{font-size:20px;margin:0 0 12px}h3{font-size:14px}
+main{padding:22px;max-width:1750px;margin:auto}
+button,input,select,textarea{font:inherit;color:inherit;background:#23232c;border:1px solid #505060;border-radius:6px;padding:9px 12px}
+button{cursor:pointer}button:hover{border-color:var(--gold)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.actions,.tools,.tabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tools{margin:16px 0}.tools input{flex:1;min-width:180px}
+.tabs{margin:18px 0}.tabs button[aria-selected=true]{color:var(--gold);border-color:#9a8331;background:#f4d03f10}
+.gold{color:var(--gold)}.small{font-size:11px;color:var(--muted)}.notice{border:1px solid #79642b;background:#f4d03f0b;border-radius:8px;padding:13px 16px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+.wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:1030px}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{position:sticky;top:0;background:#292934;font-size:11px;white-space:nowrap}td{background:var(--panel)}tr.selected td{background:#2b271b}
+.pick{padding:0;border:0;background:none;color:var(--gold);font-weight:bold;text-align:left}
+.mono{font-family:ui-monospace,Consolas,monospace;white-space:nowrap}.number{color:var(--green);font-size:16px;font-weight:bold}
+.swatch{display:inline-block;width:26px;height:21px;vertical-align:middle;margin-right:7px;border:1px solid #888;border-radius:4px}
+.panel,.card{padding:17px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.kv b{text-align:right}
+.tag{display:inline-block;color:var(--gold);border:1px solid #79642b;border-radius:4px;padding:3px 7px;margin:10px 0;font-size:11px}
+pre{padding:12px;background:#0c0c10;border-radius:6px;color:var(--green);font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.strip{height:28px;border:1px solid #888;border-radius:5px;margin:12px 0}
+.result{margin:12px 0;padding:15px;border:1px solid var(--line);border-radius:7px;background:#101015}
+.reference{padding:15px 0;border-bottom:1px solid var(--line)}
+a{color:#86c9ef;overflow-wrap:anywhere}
+#message{min-height:24px;color:var(--green);margin:12px 0}
+dialog{width:min(1000px,95vw);background:var(--panel);color:#e7e7ef;border:1px solid var(--line);border-radius:10px}
+dialog::backdrop{background:#000b}
+dialog textarea{width:100%;height:55vh;margin:12px 0;font:12px/1.5 Consolas,monospace;resize:vertical}
+footer{font-size:11px;color:var(--muted);margin-top:16px}
+[hidden]{display:none!important}
+@media(max-width:1250px){.layout{grid-template-columns:1fr}.wrap{max-height:65vh}}
+@media(max-width:700px){main{padding:12px}header{padding:14px}.grid{grid-template-columns:1fr}h1{font-size:19px}}
+@media print{
+body{background:white;color:black}.actions,.tools,.tabs,dialog,#detail,#message{display:none!important}
+header,.notice,.panel,.card,.result{background:white;color:black}
+.layout{display:block}.wrap{max-height:none;overflow:visible}table{min-width:0;font-size:9px}th{position:static}
+th,td{background:white!important;color:black;padding:5px}.number,.pick{color:black}.small{color:#555}
+}
+</style>
+</head>
+<body>
+<header>
+<div><h1>◈ PBR 材质反射工作台</h1><div class="small">V1.3 · 49 条材质 · 图片亮度参考 · 单文件离线版</div></div>
+<div class="actions">
+<button id="json">下载完整 JSON</button>
+<button id="source">完整源码 / 备用保存</button>
+<button id="print">打印当前页 / PDF</button>
+<button id="html" class="gold">下载 HTML 分享版</button>
+</div>
+</header>
+<main>
+<div class="notice">
+<strong>反射参数与表面预设分开标注。</strong>
+49 组 Roughness / Glossiness 均为指定表面状态的<strong>制作预设，非实测、非 Adobe 官方常数</strong>。
+图片亮度范围是参考图建议，不是国际统一标准，也不能用于推算粗糙度。
+</div>
+<nav class="tabs" aria-label="工作台页面">
+<button data-tab="materials" aria-selected="true">① 材质参数表</button>
+<button data-tab="luminance" aria-selected="false">② 图片亮度参考 / 换算</button>
+<button data-tab="references" aria-selected="false">③ 文献 / 使用说明</button>
+</nav>
+
+<section id="page-materials">
+<div class="tools">
+<input id="search" type="search" aria-label="搜索材质" placeholder="搜索材质、英文或表面状态…">
+<select id="category" aria-label="材质分类"></select>
+<span id="count" class="small"></span>
+</div>
+<div class="layout">
+<div class="wrap"><table>
+<thead><tr><th>材质 / 点击查看</th><th>线性 F₀ / RGB</th><th>IOR</th><th>Metallic</th><th>Roughness<br>制作预设</th><th>Glossiness<br>1 − R</th><th>固定表面状态</th><th>R/G 依据</th></tr></thead>
+<tbody id="rows"></tbody>
+</table><p id="empty" hidden>没有匹配结果。</p></div>
+<section id="detail" class="panel" aria-label="材质详情"></section>
+</div>
+</section>
+
+<section id="page-luminance" hidden>
+<div class="panel">
+<h2>图片补充：sRGB 编码与线性灰阶</h2>
+<p>录入你提供的参考图中三档可辨识范围；图中署名 Grzegorz Baran。未核验其原始测量方法，不作为 Adobe 官方来源。</p>
+<p class="small">原图部分0–1标签为近似写法，本页按8-bit端点除以255，再使用标准sRGB分段函数计算。材料小字、球体位置及样品信息不够可靠的部分未录入。未嵌入原图。</p>
+<div class="grid" id="bands"></div>
+<div class="notice">本范围用于灰阶／基础色参考。非金属 Base Color 不等于镜面 F₀。当前材质不会因此被自动判定为“错误”；彩色金属也不直接套用灰阶合格区。</div>
+<h3>双向灰阶换算</h3>
+<div class="tools">
+<select id="direction" aria-label="换算方向"><option value="srgb">sRGB 8-bit → 线性灰阶</option><option value="linear">线性灰阶 → sRGB 8-bit</option></select>
+<input id="gray" type="number" value="128" min="0" max="255" step="1" aria-label="输入灰阶">
+<select id="purpose" aria-label="范围判断"><option value="base">显示图片灰阶参考分档</option><option value="convert">仅换算，不做范围判断</option></select>
+</div>
+<div id="calculation" class="result" aria-live="polite"></div>
+<h3>当前选中材质的 F₀ 编码与亮度</h3>
+<div id="selected-light" class="result"></div>
+<p class="small">灰阶中线性R=G=B=Y。彩色线性sRGB的相对亮度为Y=0.2126R+0.7152G+0.0722B；该Y不是半球总反射率。</p>
+</div>
+</section>
+
+<section id="page-references" hidden>
+<div class="panel">
+<h2>来源与证据范围</h2>
+<p>以下资料分别对应光学参数、模型与制作方法。没有任何一篇被用来证明本表49组R/G制作预设是实测标准。</p>
+<div id="refs"></div>
+<h2 style="margin-top:24px">关键限制</h2>
+<ul>
+<li>金属RGB使用线性sRGB / Rec.709；更换工作色域需要色域转换，不只是Gamma转换。</li>
+<li>非金属F₀=((IOR−1)/(IOR+1))²，假设外介质IOR=1、忽略吸收；有色吸收材料应考虑复折射率。</li>
+<li>UE传统非金属F₀≈0.08×Specular；不要将该参数直接照搬到所有渲染器。</li>
+<li>本页R为用户端0–1粗糙度，不是已平方的微表面α。G=1−R仅适用于对应定义。</li>
+<li>IOR、F₀、工程Ra或光泽仪GU不能无条件换算成本表R/G。</li>
+<li>液体预设描述近静止洁净微表面；波纹等大尺度起伏由法线或几何另设。</li>
+<li>分层表面单个R/G只作用于指定层。皮肤、布料、拉丝金属、透明介质等还需散射、Sheen、各向异性或透射模型。</li>
+<li>水和冰的不同来源预设刻意保留。熔融石英不是晶体石英。Pyrex、硅油等需核对具体配方。</li>
+<li>未知合金F₀仍为空；null不是零。49条不是所有物质的穷尽数据库。</li>
+<li>只读指界面不可改；开放HTML和JSON不能防止源码修改。</li>
+</ul>
+<h3>保存和分享</h3>
+<p>本地Chrome / Edge通常支持下载按钮。聊天预览可能禁止下载，网页无法确认是否已保存。此时点击“完整源码 / 备用保存”，全选复制后，以UTF-8保存为“PBR材质反射表.html”。</p>
+<p>HTML及完整JSON均包含图片参考范围，无需再安装补丁。参考图原图及附件中的提示词工具不在导出内容中。</p>
+</div>
+</section>
+<div id="message" role="status" aria-live="polite"></div>
+<footer>参考整理日期：2026-09-22 · 无CDN、无自动网络请求 · 点击文献链接才需联网 · 分享请保留来源及非实测声明</footer>
+<noscript>需要启用JavaScript才能显示材质表。</noscript>
+</main>
+
+<dialog id="export-dialog">
+<h2 id="export-title">完整源码</h2>
+<p id="export-help"></p>
+<textarea id="export-text" readonly aria-label="导出内容"></textarea>
+<div class="actions"><button id="select-text">全选</button><button id="copy-text">复制</button><button id="close-dialog">关闭</button></div>
+<p id="copy-status" class="small" role="status"></p>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+/* 保留未渲染的完整页面模板。导出后重新打开会统一初始化，不依赖旧DOM事件。 */
+const template="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const $=id=>document.getElementById(id);
+const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const decode=s=>s<=.04045?s/12.92:((s+.055)/1.055)**2.4;
+const encode=l=>l<=.0031308?12.92*l:1.055*l**(1/2.4)-.055;
+const pct=x=>(x*100).toFixed(3)+"%";
+const refs={
+E:{title:"Epic — Physically Based Materials",url:"https://dev.epicgames.com/documentation/en-us/unreal-engine/physically-based-materials-in-unreal-engine",scope:"金属RGB、UE非金属Specular及粗糙度定义；不是本页R/G预设来源。",verification:"此前读取过参数表。"},
+M:{title:"Mitsuba 3 — IOR presets",url:"https://github.com/mitsuba-renderer/mitsuba3/blob/master/include/mitsuba/render/ior.h",scope:"17种介质IOR。源码总注释约589nm、0–20°C，许多数值来自Hecht Optics；不是R/G来源。",verification:"此前读取过源码。"},
+A1:{title:"Adobe Substance 3D — PBR Guide Part 1",url:"https://helpx.adobe.com/substance-3d/general/knowledge-base/pbr-guide/part1.html",scope:"PBR理论指南入口，不能归因为本页逐材质参数出处。",verification:"此前正文读取失败；仅保留参考入口。"},
+A2:{title:"Adobe Substance 3D — PBR Guide Part 2",url:"https://helpx.adobe.com/substance-3d/general/knowledge-base/pbr-guide/part2.html",scope:"制作工作流指南入口；不是本页固定R/G出处。",verification:"此前正文读取失败；仅保留参考入口。"},
+B:{title:"MERL — BRDF Database",url:"https://www.merl.com/brdf/",scope:"实测BRDF资料入口；须指定模型拟合，不能当成逐材质唯一粗糙度。",verification:"此前读取入口，提取有限；未下载拟合样本。"},
+BP:{title:"Matusik et al. — A Data-Driven Reflectance Model (2003)",url:"https://www.merl.com/publications/TR2003-83",scope:"数据驱动反射模型；未用于提取本页R/G。",verification:"此前读取论文信息和摘要。"},
+W:{title:"Walter et al. — Microfacet Models for Refraction through Rough Surfaces (2007)",url:"https://www.cs.cornell.edu/~srm/publications/EGSR07-btdf.html",scope:"微表面透射与分布研究；不是R/G预设数值来源。",verification:"此前读取官方摘要；未成功读取PDF正文。"},
+O:{title:"refractiveindex.info — Optical constants database",url:"https://github.com/polyanskiy/refractiveindex.info-database",scope:"光谱n、k资料库，不是粗糙度目录。",verification:"此前核对部分金属文件；不代表全库核验。"},
+J1:{title:"Johnson & Christy — Optical Constants of the Noble Metals (1972)",url:"https://doi.org/10.1103/PhysRevB.6.4370",scope:"金、银、铜光学常数；不是粗糙度来源。",verification:"此前核对数据库对应文件与引用，未据此重算本表RGB。"},
+J2:{title:"Johnson & Christy — Optical Constants of Transition Metals (1974)",url:"https://doi.org/10.1103/PhysRevB.9.5056",scope:"八种过渡金属光学常数；不是R/G来源。",verification:"此前核对对应数据文件与引用。"}
+};
+const imageRef={
+title:"用户提供的亮度参考图",
+visible_credit:"Grzegorz Baran",
+provenance:"用户上传图片；仅转录清晰的8-bit范围。未核验原始测量方法。",
+official_adobe_source:false,
+original_image_embedded:false,
+basis:"按8-bit端点计算，原图近似0–1标签不作为计算依据。",
+ranges:[
+{id:"safe",label:"Safe / 安全参考区",min:40,max:243,color:"#89e76a"},
+{id:"acceptable",label:"Acceptable / 可接受参考区",min:20,max:250,color:"#55b9ff"},
+{id:"extreme",label:"Extreme / 极端参考区",min:3,max:254,color:"#ff7979"}
+].map(b=>({...b,srgb_normalized_min:b.min/255,srgb_normalized_max:b.max/255,linear_gray_min:decode(b.min/255),linear_gray_max:decode(b.max/255)})),
+limitations:["参考图分档不是国际统一标准。","不得用来推导R/G。","非金属Base Color不等于F0；不自动据此判定材质合格。","未录入不够清晰的材料小字或用球体位置推测数值。"]
+};
+const materials=[];
+function add(n,e,c,opt,r,state){
+materials.push({id:"pbr-"+String(materials.length+1).padStart(3,"0"),name_zh:n,name_en:e,category:c,...opt,
+roughness:r,glossiness:Math.round((1-r)*100)/100,surface_state:state,
+roughness_target:c==="layer"?"指定外层，不作用于所有层":"指定表面镜面瓣",
+surface_parameter_status:"editorial_production_preset_not_measured",
+roughness_numeric_source_ids:[],glossiness_method:"1 - roughness",ui_read_only:true});
+}
+[
+["铁","Iron",[.560,.570,.580],.30,"细磨洁净裸铁；无明显锈层"],
+["银","Silver",[.972,.960,.915],.10,"抛光裸银；无硫化变色"],
+["铝","Aluminum",[.913,.921,.925],.25,"细磨裸铝的简化表面"],
+["金","Gold",[1,.766,.336],.12,"抛光纯金表面"],
+["铜","Copper",[.955,.637,.538],.20,"抛光后轻微使用痕迹的裸铜"],
+["铬","Chromium",[.550,.556,.554],.08,"高抛光铬表面"],
+["镍","Nickel",[.660,.609,.526],.20,"光亮细磨镍表面"],
+["钛","Titanium",[.542,.497,.449],.30,"细磨钛；不表现彩色氧化膜"],
+["钴","Cobalt",[.662,.655,.634],.25,"细磨洁净钴表面"],
+["铂","Platinum",[.672,.637,.585],.15,"抛光铂表面"]
+].forEach(([n,e,rgb,r,s])=>add(n,e,"metal",{metallic:1,f0_linear_rgb:rgb,optical_source_id:"E",optical_status:"official_rgb_reference"},r,s));
+[
+["水","Water","liquid",1.333,.02,"近静止洁净水面；波纹另设"],
+["丙酮","Acetone","liquid",1.36,.02,"近静止洁净液面"],
+["乙醇","Ethanol","liquid",1.361,.02,"近静止洁净液面"],
+["四氯化碳","Carbon tetrachloride","liquid",1.461,.02,"近静止洁净液面"],
+["甘油","Glycerol","liquid",1.4729,.02,"近静止液面；R不由黏度推算"],
+["苯","Benzene","liquid",1.501,.02,"近静止洁净液面"],
+["硅油","Silicone oil","liquid",1.52045,.02,"近静止液面；具体配方另核对"],
+["溴","Bromine","liquid",1.661,.02,"近静止液面；吸收与消光另设"],
+["冰","Water ice","solid",1.31,.10,"光滑清澈冰面；无霜层"],
+["熔融石英","Fused quartz","glass",1.458,.03,"光学抛光表面"],
+["Pyrex玻璃","Pyrex","glass",1.47,.05,"洁净光面玻璃；牌号另核对"],
+["亚克力","Acrylic glass","glass",1.49,.08,"抛光透明板；轻微表面痕迹"],
+["聚丙烯","Polypropylene","glass",1.49,.40,"半哑光注塑面；无高光涂层"],
+["氯化钠晶体","Sodium chloride","solid",1.544,.10,"完整洁净光滑晶面"],
+["琥珀","Amber","solid",1.55,.15,"抛光琥珀；内部包裹物另设"],
+["PET","Polyethylene terephthalate","glass",1.575,.12,"光亮透明成型表面"],
+["钻石","Diamond","solid",2.419,.02,"抛光切割晶面；色散另设"]
+].forEach(([n,e,c,i,r,s])=>add(n,e,c,{metallic:0,ior:i,optical_source_id:"M",optical_status:"official_ior_preset"},r,s));
+[
+["玻璃（UE预设）","Glass",.5,.05,"洁净光面玻璃"],
+["塑料（UE预设）","Plastic",.5,.40,"通用半哑光塑料"],
+["石英（UE预设）","Quartz",.57,.05,"抛光晶体石英表面"],
+["冰（UE预设）","Ice",.224,.10,"光滑清澈冰面；无霜层"],
+["水（UE预设）","Water",.255,.02,"近静止洁净水面"],
+["牛奶（UE预设）","Milk",.277,.03,"静止无泡沫液面；体散射另设"],
+["皮肤（UE预设）","Skin",.35,.45,"干燥皮肤单镜面瓣近似；无明显油汗"]
+].forEach(([n,e,spec,r,s])=>add(n,e,"ue",{metallic:0,ue_specular:spec,optical_source_id:"E",optical_status:"official_ue_specular"},r,s));
+[
+["黄铜","Brass","alloy",1,.20,"抛光裸黄铜；配方未指定"],
+["青铜","Bronze","alloy",1,.35,"细磨裸青铜；无厚铜绿"],
+["不锈钢304/316","Stainless steel","alloy",1,.30,"细磨非镜面；未模拟拉丝各向异性"],
+["碳钢/铸铁","Carbon steel / Cast iron","alloy",1,.55,"粗加工裸铁基表面制作近似"],
+["铝合金6061/7075","Aluminum alloy","alloy",1,.30,"细磨裸合金；未阳极氧化"],
+["18K金/玫瑰金","Gold alloys","alloy",1,.15,"抛光首饰；合金反射色仍待核实"],
+["木材","Wood","complex",0,.70,"干燥细砂磨、未涂漆木材"],
+["混凝土/砖","Concrete / Brick","complex",0,.90,"干燥未密封粗糙面；无釉"],
+["石材","Stone","complex",0,.70,"干燥未抛光细粒石材近似"],
+["布料/皮革","Fabric / Leather","complex",0,.80,"选取无涂层粗织布；不代表光面皮革"],
+["油漆覆盖金属","Painted metal","layer",null,.35,"半光不透明漆层；裸金属另建"],
+["锈蚀金属","Rusty metal","layer",null,.90,"干燥厚铁锈层；裸金属另建"],
+["阳极氧化铝","Anodized aluminum","layer",null,.45,"哑光阳极氧化外层简化近似"],
+["热着色钛/钢","Heat-tinted metal","layer",null,.25,"细磨表面薄氧化膜；干涉另建"],
+["湿润/清漆表面","Wet / Clear-coated surface","layer",null,.08,"连续平整透明顶层膜；底材另建"]
+].forEach(([n,e,c,m,r,s])=>add(n,e,c,{metallic:m,f0_linear_rgb:null,optical_source_id:null,optical_status:"unverified_or_requires_layered_model"},r,s));
+
+function freeze(o){Object.values(o).forEach(v=>{if(v&&typeof v==="object")freeze(v)});return Object.freeze(o)}
+if(materials.length!==49||materials.some(m=>Math.abs(m.roughness+m.glossiness-1)>1e-6))throw Error("材质数据自检失败");
+freeze(materials);freeze(refs);freeze(imageRef);
+const cats={all:"全部49条",metal:"裸金属",liquid:"液体",glass:"玻璃 / 聚合物",solid:"晶体 / 固体",ue:"UE非金属预设",alloy:"合金",complex:"复杂表面",layer:"分层表面"};
+let selected="pbr-005";
+function optical(m){
+const rgb=m.f0_linear_rgb||null;
+const f=typeof m.ior==="number"?((m.ior-1)/(m.ior+1))**2:typeof m.ue_specular==="number"?.08*m.ue_specular:null;
+const linear=rgb||(f!==null?[f,f,f]:null),color=linear?linear.map(x=>Math.round(255*encode(x))):null;
+const y=linear?.[0]*.2126+linear?.[1]*.7152+linear?.[2]*.0722;
+return{rgb,f,color,y:linear?y:null,spec:typeof m.ue_specular==="number"?m.ue_specular:f!==null?f/.08:null};
+}
+function link(r,text){const a=make("a",text||r.title);a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";return a}
+function renderTable(){
+const q=$("search").value.trim().toLowerCase(),c=$("category").value;
+const list=materials.filter(m=>(c==="all"||m.category===c)&&[m.name_zh,m.name_en,m.surface_state].join(" ").toLowerCase().includes(q));
+$("rows").replaceChildren();$("count").textContent=list.length+" / 49";$("empty").hidden=!!list.length;
+if(list.length&&!list.some(m=>m.id===selected))selected=list[0].id;
+for(const m of list){
+const p=optical(m),tr=make("tr");tr.className=m.id===selected?"selected":"";
+const name=make("td"),b=make("button",m.name_zh,"pick");b.onclick=()=>{selected=m.id;renderTable()};name.append(b,make("div",m.name_en,"small"));
+const f=make("td");if(p.color){const sw=make("span",undefined,"swatch");sw.style.backgroundColor="rgb("+p.color.join(",")+")";f.append(sw)}
+f.append(make("span",p.rgb?p.rgb.map(x=>x.toFixed(3)).join(", "):p.f!==null?pct(p.f):"未核实","mono"));
+tr.append(name,f,make("td",m.ior??"—"),make("td",m.metallic??"分层"),make("td",m.roughness.toFixed(2),"number"),make("td",m.glossiness.toFixed(2),"number"),make("td",m.surface_state),make("td","制作预设 / 非实测","small"));
+$("rows").append(tr);
+}
+if(list.length)renderDetail();else $("detail").replaceChildren(make("p","没有匹配记录。"));
+renderSelectedLight();
+}
+function renderDetail(){
+const m=materials.find(m=>m.id===selected),p=optical(m),box=$("detail");box.replaceChildren();
+box.append(make("div",cats[m.category],"small"),make("h2",m.name_zh),make("div",m.name_en,"small"),make("span","只读 · R/G非实测制作预设","tag"));
+function kv(k,v){const d=make("div",undefined,"kv");d.append(make("span",k),make("b",v));box.append(d)}
+kv("Roughness",m.roughness.toFixed(2));kv("Glossiness",m.glossiness.toFixed(2));kv("Metallic",m.metallic??"分层");
+box.append(make("p",m.surface_state),make("p","作用对象："+m.roughness_target,"small"));
+kv("sRGB显示RGB",p.color?p.color.join(", "):"—");kv("F₀相对亮度Y",p.y!==null?pct(p.y):"—");kv("UE传统Specular",p.spec!==null?p.spec.toFixed(4):"—");
+if(p.spec>1)box.append(make("p","超出UE传统Specular常规0–1范围。","small"));
+if(m.name_en==="Bromine")box.append(make("p","溴的F₀由实数IOR简化推导，未考虑消光系数。","small"));
+if(m.optical_source_id)box.append(link(refs[m.optical_source_id],"反射 / IOR来源 ["+m.optical_source_id+"]"));
+box.append(make("p","该来源不提供本行R/G。色块不代表实际材质外观。","small"));
+const btn=make("button","查看亮度说明");btn.onclick=()=>switchTab("luminance");box.append(btn,make("h3","原始记录"),make("pre",JSON.stringify(m,null,2)));
+}
+function renderSelectedLight(){
+const m=materials.find(m=>m.id===selected),p=optical(m),out=$("selected-light");out.replaceChildren();
+out.append(make("strong",m.name_zh+" · "+m.name_en));
+if(p.rgb){
+out.append(make("div","线性F₀ RGB："+p.rgb.join(", ")),make("div","sRGB显示编码："+p.color.join(", ")),make("div","F₀ RGB相对亮度Y："+pct(p.y)),make("p","Y不是半球总反射率；不按非金属基础色范围判定此金属是否合格。","small"));
+}else if(p.f!==null){
+out.append(make("div","非金属镜面F₀："+pct(p.f)),make("div","仅显示用的sRGB灰阶："+p.color[0]),make("p","这是镜面F₀，不是Base Color。本表没有给出该材料的漫反射基础色，因此不做基础色范围检查。","small"));
+}else out.append(make("p","当前记录没有可靠的统一F₀或基础色，不自动补值。"));
+}
+function switchTab(id){
+for(const k of ["materials","luminance","references"])$("page-"+k).hidden=k!==id;
+document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===id)));
+if(id==="luminance")renderSelectedLight();
+}
+function classify(v){
+if(v>=40&&v<=243)return "处于图示Safe参考区。";
+if(v>=20&&v<=250)return "在图示Acceptable区，但不在Safe区。";
+if(v>=3&&v<=254)return "仅处于图示Extreme区。";
+return "超出图示Extreme范围；不等于物理上绝对不可能。";
+}
+function calculate(){
+const raw=$("gray").value.trim(),v=Number(raw),isS=$("direction").value==="srgb",out=$("calculation");out.replaceChildren();
+if(raw===""||!Number.isFinite(v)||v<0||v>(isS?255:1)||(isS&&!Number.isInteger(v))){out.textContent=isS?"请输入0–255整数。":"请输入0–1线性值。";return}
+const s=isS?v/255:encode(v),l=isS?decode(s):v,code=s*255,rounded=Math.round(code);
+const sw=make("span",undefined,"swatch");sw.style.backgroundColor="rgb("+[rounded,rounded,rounded].join(",")+")";
+out.append(sw,make("strong","线性灰阶："+l.toFixed(6)+" / "+pct(l)),make("div","sRGB 0–1："+s.toFixed(6)+"；sRGB 8-bit："+code.toFixed(3)+"（量化："+rounded+"）"));
+if($("purpose").value==="base")out.append(make("div",classify(code)),make("div","按未取整编码与图示端点比较；仅中性灰参考，不确定材质身份或R/G。","small"));
+else out.append(make("div","仅做编码换算，不作基础色分档。","small"));
+}
+function dataset(){
+return{schema_version:"1.3.0",title:"PBR材质反射工作台",reference_date:"2026-09-22",record_count:49,
+conventions:{rgb:"linear sRGB / Rec.709",roughness:"用户端0–1粗糙度，非微表面alpha",glossiness:"1 - roughness；限对应工作流",f0:"正入射表面镜面反射率，不是总反射率",dielectric_formula:"((ior-1)/(ior+1))^2；外介质IOR=1，忽略吸收",ue_legacy_formula:"F0=0.08*Specular",null:"未知或不适用，不是0",luminance:"Y=0.2126R+0.7152G+0.0722B，线性sRGB",readonly:"仅界面只读，不防止源码修改"},
+roughness_provenance:{type:"editorial_production_preset_not_measured",measured_rows:0,disclaimer:"全部R/G为指定表面状态的制作预设，不能冒充Adobe或论文实测值。"},
+materials:materials,image_luminance_reference:imageRef,references:refs,
+sharing:"保留来源、核验状态和非实测声明。第三方资料权利依原始来源条款。"};
+}
+function modal(content,title,help){
+$("export-title").textContent=title;$("export-help").textContent=help;$("export-text").value=content;$("copy-status").textContent="";
+const d=$("export-dialog");if(typeof d.showModal==="function"){if(!d.open)d.showModal()}else d.setAttribute("open","");
+}
+function download(content,type,name){
+try{
+const u=URL.createObjectURL(new Blob([content],{type})),a=make("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);
+$("message").textContent="已请求下载："+name+"。网页无法确认是否保存成功；若未出现文件，请用“完整源码 / 备用保存”。";
+}catch(e){$("message").textContent="下载失败："+e.message;modal(content,"下载受限：手动保存","全选复制后，以UTF-8保存为 "+name);}
+}
+$("html").onclick=()=>download(template,"text/html;charset=utf-8","PBR材质反射表.html");
+$("json").onclick=()=>{const text=JSON.stringify(dataset(),null,2);modal(text,"完整合并JSON","包含49条材质、图片范围、文献及数据口径。下载未生效时可全选复制，保存为 PBR材质反射参数.json。");download(text,"application/json;charset=utf-8","PBR材质反射参数.json")};
+$("source").onclick=()=>modal(template,"完整HTML源码","使用“全选”后按Ctrl+C，粘贴到记事本，以UTF-8、所有文件类型保存为 PBR材质反射表.html。不要保存成.html.txt。");
+$("select-text").onclick=()=>{$("export-text").focus();$("export-text").select();$("copy-status").textContent="已全选，请按Ctrl+C（Mac：⌘C）复制。"};
+$("copy-text").onclick=async()=>{
+const t=$("export-text");t.focus();t.select();
+try{if(!navigator.clipboard||!window.isSecureContext)throw Error("需要手动复制");await navigator.clipboard.writeText(t.value);$("copy-status").textContent="已复制。"}
+catch{$("copy-status").textContent="自动复制受限，内容已全选，请按Ctrl+C（Mac：⌘C）。";}
+};
+$("close-dialog").onclick=()=>{const d=$("export-dialog");if(typeof d.close==="function")d.close();else d.removeAttribute("open");$("export-text").value=""};
+$("print").onclick=()=>window.print();
+$("search").oninput=renderTable;
+$("category").replaceChildren();Object.entries(cats).forEach(([k,v])=>$("category").append(new Option(v,k)));$("category").value="all";$("category").onchange=renderTable;
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$("direction").onchange=()=>{
+const isS=$("direction").value==="srgb",i=$("gray");i.max=isS?"255":"1";i.step=isS?"1":"any";i.value=isS?"128":"0.18";calculate();
+};
+$("gray").oninput=calculate;$("purpose").onchange=calculate;
+$("bands").replaceChildren();
+imageRef.ranges.forEach(b=>{
+const card=make("div",undefined,"card"),h=make("strong",b.label);h.style.color=b.color;
+const strip=make("div",undefined,"strip");strip.style.background="linear-gradient(90deg,rgb("+[b.min,b.min,b.min].join(",")+"),rgb("+[b.max,b.max,b.max].join(",")+"))";
+card.append(h,strip,make("div","sRGB 8-bit："+b.min+" – "+b.max),make("div","sRGB 0–1："+b.srgb_normalized_min.toFixed(4)+" – "+b.srgb_normalized_max.toFixed(4)),make("div","线性灰阶："+pct(b.linear_gray_min)+" – "+pct(b.linear_gray_max)));$("bands").append(card);
+});
+$("refs").replaceChildren();
+Object.entries(refs).forEach(([id,r])=>{const d=make("div",undefined,"reference");d.append(link(r,"["+id+"] "+r.title),make("div",r.scope),make("div","核验状态："+r.verification,"small"));$("refs").append(d)});
+const im=make("div",undefined,"reference");im.append(make("strong","[IMG] 用户提供的亮度图 · 图中署名 Grzegorz Baran"),make("div",imageRef.provenance),make("div","只录入可辨识的范围，没有把模糊材料标注猜成实测值。","small"));$("refs").append(im);
+$("search").value="";switchTab("materials");renderTable();calculate();
+})();
+</script>
+</body>
+</html>
